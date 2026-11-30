@@ -1,0 +1,1226 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "ccf-synthetic-reference",
+  "title": "CCF synthetic reference course",
+  "description": "Hand-written synthetic document exercising the main CCF 0.1 constructs. It was not imported from any authoring tool and is evidence for schema/semantic validation only.",
+  "language": "en-US",
+  "locales": { "available": ["en-US", "fr-FR"], "default": "en-US" },
+  "source": { "format": "synthetic", "artifact": "synthetic", "importer": { "name": "hand-written" } },
+  "metadata": {
+    "authors": [{ "name": "CCF draft authors" }],
+    "typicalLearningTimeSeconds": 900,
+    "keywords": ["synthetic", "reference"]
+  },
+  "canvas": {
+    "layout": "responsive",
+    "width": 1280,
+    "height": 720,
+    "breakpoints": [
+      { "id": "bp-desktop", "name": "Desktop", "minWidth": 1024 },
+      { "id": "bp-tablet", "name": "Tablet", "minWidth": 768, "maxWidth": 1023 },
+      { "id": "bp-phone", "name": "Phone", "minWidth": 0, "maxWidth": 767, "canvasWidth": 390, "canvasHeight": 844 }
+    ]
+  },
+  "player": {
+    "title": "Reference course",
+    "navigation": "free",
+    "controls": {
+      "playbar": true,
+      "previous": true,
+      "next": true,
+      "submit": true,
+      "captions": false,
+      "menuButton": true
+    },
+    "menu": {
+      "enabled": true,
+      "position": "left",
+      "entries": [
+        {
+          "label": "Introduction",
+          "sectionId": "sec-intro",
+          "expanded": true,
+          "children": [{ "label": "Welcome", "slideId": "s-welcome" }]
+        },
+        { "label": "Knowledge check", "sectionId": "sec-quiz" },
+        { "label": "Summary", "slideId": "s-summary" }
+      ]
+    },
+    "glossary": [{ "term": "Layer", "definition": { "plain": "An overlay shown on top of a slide." } }],
+    "resources": [{ "title": "Example resource", "url": "https://example.com/resource" }],
+    "logo": { "assetId": "a-logo", "altText": "Course logo" },
+    "labels": { "next": "Next", "previous": "Back" }
+  },
+  "theme": {
+    "name": "Synthetic",
+    "colors": {
+      "dark1": "#1F2933",
+      "light1": "#FFFFFF",
+      "accent1": "#1976D2",
+      "accent2": "#FF9800",
+      "correct": "#2E7D32",
+      "incorrect": "#C62828",
+      "custom": { "panel": "#F5F7FA" }
+    },
+    "fonts": { "major": "Example Sans", "minor": "Example Sans" },
+    "fontFamilies": [{ "family": "Synthetic Sans", "variants": [{}, { "bold": true }] }]
+  },
+  "tracking": {
+    "packaging": "scorm2004_4",
+    "reporting": ["scorm2004"],
+    "packageIdentifier": "ccf-synthetic-reference",
+    "manifest": {
+      "organizationId": "org-ccf-reference",
+      "organizationTitle": "CCF synthetic reference course",
+      "items": [
+        {
+          "identifier": "item-1",
+          "identifierRef": "res-1",
+          "title": "CCF synthetic reference course",
+          "launchHref": "index.html",
+          "scormType": "sco"
+        }
+      ]
+    },
+    "reportedQuizId": "quiz-final",
+    "completion": { "criterion": "quizPassed", "quizId": "quiz-final" },
+    "success": { "quizId": "quiz-final", "requirePass": true },
+    "resume": { "mode": "prompt" }
+  },
+  "variables": [
+    { "id": "v-learner-name", "name": "LearnerName", "type": "text", "kind": "user", "defaultValue": "" },
+    { "id": "v-confidence", "name": "Confidence", "type": "number", "kind": "user", "defaultValue": 5 },
+    { "id": "v-intro-done", "name": "IntroDone", "type": "boolean", "kind": "user", "defaultValue": false },
+    { "id": "v-fib-answer", "name": "TextEntry1", "type": "text", "kind": "user", "defaultValue": "" },
+    {
+      "id": "v-dice",
+      "name": "Dice",
+      "type": "number",
+      "kind": "user",
+      "defaultValue": 1,
+      "random": { "min": 1, "max": 6 }
+    },
+    { "id": "v-slide-number", "name": "Project.SlideNumber", "type": "number", "kind": "system" },
+    {
+      "id": "v-quiz-score",
+      "name": "Quiz1.ScorePercent",
+      "type": "number",
+      "kind": "quizProperty",
+      "quizId": "quiz-final",
+      "quizProperty": "scorePercent"
+    }
+  ],
+  "assets": [
+    {
+      "id": "a-hero",
+      "type": "image",
+      "uri": "assets/hero.png",
+      "mimeType": "image/png",
+      "width": 600,
+      "height": 400,
+      "altText": "Placeholder illustration",
+      "role": "content",
+      "availability": "present"
+    },
+    {
+      "id": "a-narration",
+      "type": "audio",
+      "uri": "assets/narration.mp3",
+      "mimeType": "audio/mpeg",
+      "durationSeconds": 12.5
+    },
+    { "id": "a-map", "type": "image", "uri": "assets/map.png", "mimeType": "image/png", "width": 800, "height": 500 },
+    { "id": "a-clip", "type": "video", "uri": "assets/clip.mp4", "mimeType": "video/mp4", "durationSeconds": 30 },
+    {
+      "id": "a-logo",
+      "type": "image",
+      "role": "chrome",
+      "uri": "assets/logo.png",
+      "availability": "present",
+      "mimeType": "image/png",
+      "width": 120,
+      "height": 40
+    },
+    {
+      "id": "a-photo-2",
+      "type": "image",
+      "role": "content",
+      "uri": "assets/photo-2.png",
+      "availability": "present",
+      "mimeType": "image/png",
+      "width": 600,
+      "height": 400,
+      "altText": "Second placeholder"
+    },
+    {
+      "id": "a-handout",
+      "type": "document",
+      "role": "content",
+      "uri": "handout.pdf",
+      "containerUri": "assets/attachments.zip",
+      "availability": "bundled",
+      "mimeType": "application/pdf"
+    }
+  ],
+  "sections": [
+    { "id": "sec-intro", "title": "Introduction", "slideIds": ["s-welcome", "s-explore", "s-inputs"] },
+    {
+      "id": "sec-quiz",
+      "title": "Knowledge check",
+      "slideIds": ["s-q-mc", "s-q-mr", "s-q-tf", "s-q-fib", "s-q-seq", "s-q-match", "s-results"]
+    },
+    { "id": "sec-summary", "title": "Summary", "slideIds": ["s-summary"] }
+  ],
+  "startSlideId": "s-welcome",
+  "slides": [
+    {
+      "id": "s-welcome",
+      "title": "Welcome",
+      "kind": "content",
+      "layout": "fixed",
+      "durationSeconds": 12.5,
+      "advance": "user",
+      "revisit": "resume",
+      "background": { "fill": { "type": "solid", "color": "#F5F7FA" } },
+      "transition": { "effect": "fade", "durationSeconds": 0.5 },
+      "audio": [{ "id": "au-welcome", "assetId": "a-narration", "startSeconds": 0, "volume": 1 }],
+      "cuePoints": [{ "id": "cp-hero", "name": "Show hero", "timeSeconds": 2 }],
+      "objects": [
+        {
+          "id": "o-title",
+          "name": "Title",
+          "type": "text",
+          "placeholderRole": "title",
+          "bounds": { "x": 60, "y": 40, "width": 1160, "height": 80 },
+          "breakpointOverrides": [
+            { "breakpointId": "bp-phone", "bounds": { "x": 16, "y": 24, "width": 358, "height": 96 }, "fontSizePt": 20 }
+          ],
+          "text": {
+            "plain": "Welcome, {{v-learner-name}}",
+            "paragraphs": [
+              {
+                "align": "left",
+                "runs": [
+                  {
+                    "text": "Welcome, ",
+                    "style": { "fontRole": "major", "fontSizePt": 32, "bold": true, "color": "#1F2933" }
+                  },
+                  {
+                    "variableId": "v-learner-name",
+                    "style": { "fontRole": "major", "fontSizePt": 32, "bold": true, "color": "#1976D2" }
+                  }
+                ]
+              }
+            ]
+          },
+          "textBox": {
+            "verticalAlign": "top",
+            "autoFit": "none",
+            "wrap": true,
+            "marginsPx": { "left": 8, "top": 4, "right": 8, "bottom": 4 }
+          },
+          "accessibility": { "role": "heading", "headingLevel": 1 }
+        },
+        {
+          "id": "o-bullets",
+          "type": "text",
+          "bounds": { "x": 60, "y": 140, "width": 600, "height": 160 },
+          "text": {
+            "plain": "First point\nSecond point",
+            "paragraphs": [
+              { "list": { "type": "bullet", "level": 0, "bulletChar": "•" }, "runs": [{ "text": "First point" }] },
+              {
+                "list": { "type": "numbered", "level": 1, "numberFormat": "alphaLower", "numberSuffix": "period" },
+                "runs": [{ "text": "Second point" }]
+              }
+            ]
+          },
+          "timing": { "startSeconds": 1, "untilEnd": true },
+          "animations": {
+            "entrance": { "effect": "fly", "direction": "bottom", "durationSeconds": 0.75, "easing": "easeOut" }
+          }
+        },
+        {
+          "id": "o-hero",
+          "type": "image",
+          "bounds": { "x": 700, "y": 140, "width": 500, "height": 333.5 },
+          "image": {
+            "assetId": "a-hero",
+            "fit": "contain",
+            "crop": { "left": 0, "top": 0.05, "right": 0, "bottom": 0.05 }
+          },
+          "accessibility": { "altText": "Placeholder illustration" },
+          "animations": {
+            "entrance": { "effect": "fade", "durationSeconds": 0.5 },
+            "exit": { "effect": "wipe", "direction": "top", "durationSeconds": 0.5 },
+            "emphasis": [{ "id": "e-hero-pulse", "effect": "pulse", "durationSeconds": 1, "intensity": "medium" }],
+            "motionPaths": [
+              {
+                "id": "mp-hero-drift",
+                "path": "line",
+                "points": [{ "x": 0, "y": 0 }, { "x": 120, "y": 0 }],
+                "durationSeconds": 2,
+                "relativeStart": true,
+                "easing": "easeInOut"
+              }
+            ]
+          },
+          "scale": { "x": 1, "y": 1 }
+        },
+        {
+          "id": "o-btn-details",
+          "name": "Details button",
+          "type": "button",
+          "bounds": { "x": 60, "y": 340, "width": 220, "height": 52 },
+          "text": { "plain": "Details" },
+          "shape": {
+            "kind": "roundedRectangle",
+            "cornerRadiusPx": 8,
+            "fill": { "type": "solid", "color": "#1976D2" },
+            "stroke": { "color": "#0D47A1", "widthPx": 1, "dash": "solid" },
+            "shadow": { "color": "#00000040", "blurPx": 6, "offsetXPx": 0, "offsetYPx": 2 }
+          },
+          "states": [
+            { "name": "Normal", "builtIn": "normal", "isDefault": true },
+            { "name": "Hover", "builtIn": "hover", "fill": { "type": "solid", "color": "#1565C0" } },
+            { "name": "Visited", "builtIn": "visited", "fill": { "type": "solid", "color": "#546E7A" } }
+          ],
+          "initialState": "Normal"
+        },
+        {
+          "id": "o-clip",
+          "type": "video",
+          "bounds": { "x": 700, "y": 500, "width": 320, "height": 180 },
+          "media": {
+            "assetId": "a-clip",
+            "autoplay": false,
+            "showControls": true,
+            "volume": 0.8,
+            "posterAssetId": "a-photo-2"
+          }
+        },
+        {
+          "id": "o-icon",
+          "name": "Decorative icon",
+          "type": "vector",
+          "bounds": { "x": 1180, "y": 660, "width": 24, "height": 24 },
+          "shape": {
+            "kind": "freeform",
+            "pathData": "M0 0 L24 0 L12 24 Z",
+            "fill": { "type": "solid", "color": "#1F6FEB" }
+          },
+          "accessibility": { "hidden": true }
+        }
+      ],
+      "triggers": [
+        {
+          "id": "t-open-details",
+          "event": { "type": "click", "objectId": "o-btn-details" },
+          "actions": [
+            { "type": "showLayer", "layerId": "l-details" },
+            { "type": "setVariable", "variableId": "v-intro-done", "operator": "assign", "value": { "literal": true } }
+          ]
+        },
+        {
+          "id": "t-hero-cue",
+          "event": { "type": "cuePoint", "cuePointId": "cp-hero" },
+          "actions": [
+            { "type": "emphasize", "objectId": "o-hero", "emphasisId": "e-hero-pulse" },
+            { "type": "moveAlongPath", "objectId": "o-hero", "motionPathId": "mp-hero-drift" }
+          ]
+        },
+        {
+          "id": "t-key-next",
+          "event": { "type": "keyPress", "key": "ArrowRight", "modifiers": ["shift"] },
+          "actions": [{ "type": "nextSlide" }]
+        }
+      ],
+      "layers": [
+        {
+          "id": "l-details",
+          "name": "Details",
+          "kind": "layer",
+          "initiallyVisible": false,
+          "hideBaseLayer": false,
+          "hideOtherLayers": true,
+          "pauseBaseTimeline": true,
+          "modal": true,
+          "preventBaseClicks": true,
+          "objects": [
+            {
+              "id": "o-details-panel",
+              "type": "shape",
+              "bounds": { "x": 240, "y": 140, "width": 800, "height": 440 },
+              "shape": {
+                "kind": "rectangle",
+                "fill": {
+                  "type": "gradient",
+                  "gradient": {
+                    "kind": "linear",
+                    "angleDeg": 90,
+                    "stops": [{ "color": "#FFFFFF", "position": 0 }, { "color": "#E3F2FD", "position": 1 }]
+                  }
+                }
+              },
+              "text": { "plain": "Layers overlay the base slide." }
+            },
+            {
+              "id": "o-details-close",
+              "type": "button",
+              "bounds": { "x": 880, "y": 520, "width": 140, "height": 44 },
+              "text": { "plain": "Close" }
+            }
+          ],
+          "triggers": [
+            {
+              "id": "t-close-details",
+              "event": { "type": "click", "objectId": "o-details-close" },
+              "actions": [{ "type": "hideLayer" }]
+            }
+          ]
+        }
+      ],
+      "notes": { "plain": "Speaker notes are plain or rich text." },
+      "sourceRef": { "id": "synthetic-slide-1", "kind": "example" },
+      "vendorExtensions": { "custom": { "note": "Arbitrary pipeline metadata is preserved here." } }
+    },
+    {
+      "id": "s-explore",
+      "title": "Explore",
+      "kind": "content",
+      "layout": "fixed",
+      "background": { "inherit": true, "fill": { "type": "image", "assetId": "a-map", "fit": "cover" }, "opacity": 0.2 },
+      "objects": [
+        {
+          "id": "o-tabs",
+          "type": "widget",
+          "bounds": { "x": 40, "y": 40, "width": 600, "height": 300 },
+          "widget": {
+            "family": "tabs",
+            "initialIndex": 0,
+            "completionRequired": false,
+            "tabs": [
+              {
+                "id": "tab-a",
+                "label": { "plain": "First" },
+                "content": {
+                  "id": "pn-tab-a",
+                  "objects": [
+                    {
+                      "id": "o-tab-a-text",
+                      "type": "text",
+                      "bounds": { "x": 60, "y": 100, "width": 560, "height": 200 },
+                      "text": { "plain": "First tab content." }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "tab-b",
+                "label": { "plain": "Second" },
+                "content": {
+                  "id": "pn-tab-b",
+                  "objects": [
+                    {
+                      "id": "o-tab-b-text",
+                      "type": "text",
+                      "bounds": { "x": 60, "y": 100, "width": 560, "height": 200 },
+                      "text": { "plain": "Second tab content." }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "o-flip",
+          "type": "widget",
+          "bounds": { "x": 680, "y": 40, "width": 260, "height": 300 },
+          "widget": {
+            "family": "flipCards",
+            "flipOn": "click",
+            "cards": [
+              {
+                "id": "card-1",
+                "front": {
+                  "id": "pn-card-1-front",
+                  "objects": [
+                    {
+                      "id": "o-card-front",
+                      "type": "text",
+                      "bounds": { "x": 700, "y": 60, "width": 220, "height": 260 },
+                      "text": { "plain": "Front" }
+                    }
+                  ]
+                },
+                "back": {
+                  "id": "pn-card-1-back",
+                  "objects": [
+                    {
+                      "id": "o-card-back",
+                      "type": "text",
+                      "bounds": { "x": 700, "y": 60, "width": 220, "height": 260 },
+                      "text": { "plain": "Back" }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "o-carousel",
+          "type": "widget",
+          "bounds": { "x": 960, "y": 40, "width": 280, "height": 300 },
+          "widget": {
+            "family": "carousel",
+            "initialIndex": 0,
+            "wrap": "unknown",
+            "autoplay": false,
+            "items": [
+              { "id": "car-1", "content": { "id": "pn-car-1", "objects": [] } },
+              { "id": "car-2", "content": { "id": "pn-car-2", "objects": [] } }
+            ]
+          }
+        },
+        {
+          "id": "o-lamp",
+          "type": "shape",
+          "bounds": { "x": 40, "y": 400, "width": 120, "height": 120 },
+          "shape": { "kind": "ellipse", "fill": { "type": "solid", "color": "#9E9E9E" } },
+          "states": [
+            { "name": "Normal", "builtIn": "normal" },
+            { "name": "Blue", "fill": { "type": "solid", "color": "#1976D2" } },
+            {
+              "name": "Grown",
+              "bounds": { "x": 30, "y": 390, "width": 140, "height": 140 },
+              "objects": [
+                {
+                  "id": "o-lamp-glow",
+                  "type": "shape",
+                  "bounds": { "x": 20, "y": 380, "width": 160, "height": 160 },
+                  "shape": {
+                    "kind": "ellipse",
+                    "fill": { "type": "none" },
+                    "stroke": { "color": "#FF9800", "widthPx": 4 }
+                  }
+                }
+              ]
+            }
+          ],
+          "initialState": "Normal"
+        },
+        {
+          "id": "o-cycle-btn",
+          "type": "button",
+          "bounds": { "x": 200, "y": 440, "width": 160, "height": 44 },
+          "text": { "plain": "Next state" },
+          "states": [
+            { "name": "Normal", "builtIn": "normal", "isDefault": true },
+            { "name": "Done", "text": { "plain": "Done" } }
+          ]
+        },
+        {
+          "id": "o-native",
+          "type": "other",
+          "nativeKind": "example-native-object",
+          "bounds": { "x": 400, "y": 400, "width": 200, "height": 120 }
+        },
+        {
+          "id": "o-hotspots",
+          "type": "widget",
+          "bounds": { "x": 660, "y": 380, "width": 580, "height": 300 },
+          "widget": {
+            "family": "hotspots",
+            "imageAssetId": "a-map",
+            "spots": [
+              {
+                "id": "spot-1",
+                "x": 120,
+                "y": 80,
+                "revealOn": "click",
+                "content": {
+                  "id": "pn-spot-1",
+                  "objects": [
+                    {
+                      "id": "o-spot-1-text",
+                      "type": "text",
+                      "bounds": { "x": 800, "y": 420, "width": 200, "height": 80 },
+                      "text": { "plain": "Callout" }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "triggers": [
+        {
+          "id": "t-cycle-lamp",
+          "event": { "type": "click", "objectId": "o-cycle-btn" },
+          "actions": [{ "type": "cycleState", "objectId": "o-lamp", "direction": "next", "wrap": "unknown" }]
+        },
+        {
+          "id": "t-native",
+          "event": { "type": "click", "objectId": "o-native" },
+          "actions": [
+            {
+              "type": "unmapped",
+              "nativeKind": "example-native-action",
+              "description": "A source action with no CCF equivalent."
+            }
+          ]
+        },
+        {
+          "id": "t-lamp-blue",
+          "event": { "type": "stateChanged", "objectId": "o-lamp", "state": "Blue" },
+          "actions": [{ "type": "setState", "objectId": "o-cycle-btn", "state": "Done" }]
+        }
+      ]
+    },
+    {
+      "id": "s-inputs",
+      "title": "Inputs",
+      "kind": "content",
+      "layout": "fixed",
+      "objects": [
+        {
+          "id": "o-name-entry",
+          "type": "textEntry",
+          "bounds": { "x": 60, "y": 100, "width": 480, "height": 52 },
+          "input": { "variableId": "v-learner-name", "placeholderText": "Your name", "maxLength": 60 }
+        },
+        {
+          "id": "o-confidence",
+          "type": "slider",
+          "bounds": { "x": 60, "y": 200, "width": 480, "height": 60 },
+          "input": { "variableId": "v-confidence", "min": 1, "max": 10, "step": 1, "orientation": "horizontal" }
+        },
+        {
+          "id": "o-agree",
+          "type": "checkbox",
+          "bounds": { "x": 60, "y": 300, "width": 300, "height": 40 },
+          "input": { "variableId": "v-intro-done" },
+          "text": { "plain": "I have read the introduction" }
+        },
+        {
+          "id": "o-continue",
+          "type": "button",
+          "bounds": { "x": 60, "y": 380, "width": 200, "height": 50 },
+          "text": { "plain": "Continue" }
+        },
+        {
+          "id": "o-roll",
+          "type": "button",
+          "bounds": { "x": 300, "y": 380, "width": 200, "height": 50 },
+          "text": { "plain": "Count" }
+        }
+      ],
+      "triggers": [
+        {
+          "id": "t-continue",
+          "event": { "type": "click", "objectId": "o-continue" },
+          "actions": [
+            {
+              "type": "if",
+              "condition": {
+                "all": [
+                  { "left": { "variableId": "v-learner-name" }, "operator": "isNotEmpty" },
+                  {
+                    "any": [
+                      { "left": { "variableId": "v-confidence" }, "operator": "gte", "right": { "literal": 3 } },
+                      {
+                        "not": {
+                          "left": { "variableId": "v-intro-done" },
+                          "operator": "eq",
+                          "right": { "literal": false }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "left": { "variableId": "v-learner-name" },
+                    "operator": "neq",
+                    "right": { "literal": "Admin" },
+                    "caseSensitive": false
+                  }
+                ]
+              },
+              "then": [{ "type": "nextSlide" }],
+              "else": [{ "type": "showLayer", "layerId": "l-input-hint" }]
+            },
+            {
+              "type": "if",
+              "condition": { "left": { "variableId": "v-confidence" }, "operator": "gt", "right": { "literal": 8 } },
+              "then": [
+                { "type": "setVariable", "variableId": "v-confidence", "operator": "assign", "value": { "literal": 8 } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t-roll",
+          "event": { "type": "click", "objectId": "o-roll" },
+          "actions": [
+            {
+              "type": "setVariable",
+              "variableId": "v-dice",
+              "operator": "add",
+              "value": { "variableId": "v-slide-number" }
+            }
+          ]
+        },
+        {
+          "id": "t-slider",
+          "event": { "type": "valueChanged", "objectId": "o-confidence" },
+          "actions": [{ "type": "setVariable", "variableId": "v-intro-done", "operator": "toggle" }]
+        },
+        {
+          "id": "t-var-watch",
+          "event": { "type": "variableChanged", "variableId": "v-intro-done" },
+          "actions": [{ "type": "executeJavaScript", "code": "/* opaque author script; never executed by tooling */" }]
+        }
+      ],
+      "layers": [
+        {
+          "id": "l-input-hint",
+          "name": "Hint",
+          "kind": "layer",
+          "hideOnTimelineEnd": false,
+          "objects": [
+            {
+              "id": "o-hint-text",
+              "type": "text",
+              "bounds": { "x": 600, "y": 100, "width": 500, "height": 80 },
+              "text": { "plain": "Enter your name to continue." }
+            }
+          ],
+          "triggers": [
+            {
+              "id": "t-hint-end",
+              "event": { "type": "timelineEnd" },
+              "actions": [{ "type": "openUrl", "url": "https://example.com/help", "target": "newWindow" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s-q-mc",
+      "title": "Question 1",
+      "kind": "question",
+      "layout": "fixed",
+      "questionId": "q-mc",
+      "objects": [
+        {
+          "id": "o-q-mc-submit",
+          "type": "button",
+          "bounds": { "x": 1000, "y": 640, "width": 200, "height": 50 },
+          "text": { "plain": "Submit" }
+        }
+      ],
+      "triggers": [
+        {
+          "id": "t-q-mc-submit",
+          "event": { "type": "click", "objectId": "o-q-mc-submit" },
+          "actions": [{ "type": "submitQuestion" }]
+        },
+        {
+          "id": "t-q-mc-player-next",
+          "event": { "type": "playerNext" },
+          "actions": [{ "type": "submitQuestion", "questionId": "q-mc" }]
+        }
+      ],
+      "layers": [
+        {
+          "id": "l-q-mc-correct",
+          "name": "Correct",
+          "kind": "feedback",
+          "feedbackRole": "correct",
+          "objects": [
+            {
+              "id": "o-q-mc-continue",
+              "type": "button",
+              "bounds": { "x": 540, "y": 400, "width": 200, "height": 50 },
+              "text": { "plain": "Continue" }
+            }
+          ],
+          "triggers": [
+            {
+              "id": "t-q-mc-continue",
+              "event": { "type": "click", "objectId": "o-q-mc-continue" },
+              "actions": [{ "type": "hideLayer" }, { "type": "nextSlide" }]
+            }
+          ]
+        },
+        { "id": "l-q-mc-incorrect", "name": "Incorrect", "kind": "feedback", "feedbackRole": "incorrect" }
+      ]
+    },
+    { "id": "s-q-mr", "title": "Question 2", "kind": "question", "layout": "fixed", "questionId": "q-mr" },
+    { "id": "s-q-tf", "title": "Question 3", "kind": "question", "layout": "fixed", "questionId": "q-tf" },
+    { "id": "s-q-fib", "title": "Question 4", "kind": "question", "layout": "fixed", "questionId": "q-fib" },
+    { "id": "s-q-seq", "title": "Question 5", "kind": "question", "layout": "fixed", "questionId": "q-seq" },
+    { "id": "s-q-match", "title": "Question 6", "kind": "question", "layout": "fixed", "questionId": "q-match" },
+    {
+      "id": "s-results",
+      "title": "Results",
+      "kind": "results",
+      "layout": "fixed",
+      "menu": { "hidden": true, "includeInSlideCount": false },
+      "results": {
+        "quizId": "quiz-final",
+        "passLayerId": "l-pass",
+        "failLayerId": "l-fail",
+        "buttons": { "review": true, "retry": true, "continue": true, "print": false }
+      },
+      "objects": [
+        {
+          "id": "o-score",
+          "type": "text",
+          "bounds": { "x": 60, "y": 200, "width": 600, "height": 60 },
+          "text": {
+            "plain": "Score: {{v-quiz-score}}%",
+            "paragraphs": [{ "runs": [{ "text": "Score: " }, { "variableId": "v-quiz-score" }, { "text": "%" }] }]
+          }
+        }
+      ],
+      "layers": [
+        {
+          "id": "l-pass",
+          "name": "Passed",
+          "kind": "feedback",
+          "feedbackRole": "pass",
+          "objects": [
+            {
+              "id": "o-review",
+              "type": "button",
+              "bounds": { "x": 60, "y": 400, "width": 200, "height": 50 },
+              "text": { "plain": "Review" }
+            }
+          ],
+          "triggers": [
+            {
+              "id": "t-review",
+              "event": { "type": "click", "objectId": "o-review" },
+              "actions": [{ "type": "reviewQuiz", "quizId": "quiz-final" }]
+            }
+          ]
+        },
+        {
+          "id": "l-fail",
+          "name": "Failed",
+          "kind": "feedback",
+          "feedbackRole": "fail",
+          "objects": [
+            {
+              "id": "o-retry",
+              "type": "button",
+              "bounds": { "x": 60, "y": 400, "width": 200, "height": 50 },
+              "text": { "plain": "Retry" }
+            }
+          ],
+          "triggers": [
+            {
+              "id": "t-retry",
+              "event": { "type": "click", "objectId": "o-retry" },
+              "actions": [{ "type": "retryQuiz", "quizId": "quiz-final" }]
+            }
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "id": "t-results-start",
+          "event": { "type": "timelineStart" },
+          "actions": [
+            { "type": "submitQuiz", "quizId": "quiz-final" },
+            {
+              "type": "if",
+              "condition": { "left": { "variableId": "v-quiz-score" }, "operator": "gte", "right": { "literal": 80 } },
+              "then": [{ "type": "showLayer", "layerId": "l-pass" }],
+              "else": [{ "type": "showLayer", "layerId": "l-fail" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s-summary",
+      "title": "Summary",
+      "kind": "content",
+      "layout": "blocks",
+      "blocks": [
+        { "id": "b-heading", "type": "heading", "text": { "plain": "Summary" }, "headingLevel": 2 },
+        { "id": "b-text", "type": "text", "text": { "plain": "Block slides stack content vertically." } },
+        { "id": "b-image", "type": "image", "assetId": "a-hero" },
+        {
+          "id": "b-accordion",
+          "type": "widget",
+          "widget": {
+            "family": "accordion",
+            "allowMultipleOpen": false,
+            "items": [
+              {
+                "id": "acc-1",
+                "title": { "plain": "More" },
+                "initiallyExpanded": false,
+                "content": {
+                  "id": "pn-acc-1",
+                  "blocks": [
+                    { "id": "b-acc-text", "type": "text", "text": { "plain": "Panels can hold stacked blocks." } }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "b-reveal",
+          "type": "widget",
+          "widget": {
+            "family": "clickToReveal",
+            "cards": [{ "id": "rev-1", "label": { "plain": "Reveal" }, "content": { "id": "pn-rev-1", "objects": [] } }]
+          }
+        },
+        {
+          "id": "b-timeline",
+          "type": "widget",
+          "widget": {
+            "family": "timeline",
+            "nodes": [
+              {
+                "id": "node-1",
+                "label": { "plain": "Step one" },
+                "timeLabel": { "plain": "Day 1" },
+                "content": { "id": "pn-node-1", "objects": [] }
+              }
+            ]
+          }
+        },
+        { "id": "b-likert", "type": "question", "questionId": "q-likert" },
+        { "id": "b-essay", "type": "question", "questionId": "q-essay" },
+        { "id": "b-divider", "type": "divider" },
+        {
+          "id": "b-link-text",
+          "type": "text",
+          "text": {
+            "plain": "Return to the welcome slide.",
+            "paragraphs": [
+              {
+                "runs": [
+                  { "text": "Return to the " },
+                  { "text": "welcome slide", "style": { "linkSlideId": "s-welcome" } },
+                  { "text": "." }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "b-quote",
+          "type": "quote",
+          "text": { "plain": "Normalize once, render anywhere." },
+          "attribution": { "plain": "Synthetic author" }
+        },
+        { "id": "b-gallery", "type": "gallery", "assetIds": ["a-hero", "a-photo-2"] },
+        {
+          "id": "b-attachment",
+          "type": "attachment",
+          "assetId": "a-handout",
+          "text": { "plain": "Download the handout" }
+        },
+        { "id": "b-embed", "type": "embed", "link": { "url": "https://example.com/embed" } },
+        { "id": "b-button", "type": "button", "text": { "plain": "Back to start" }, "link": { "slideId": "s-welcome" } },
+        { "id": "b-continue", "type": "continue", "text": { "plain": "Continue" } },
+        { "id": "b-cat", "type": "question", "questionId": "q-cat" },
+        { "id": "b-unresolved", "type": "question", "questionId": "q-unresolved" },
+        {
+          "id": "b-statement",
+          "type": "statement",
+          "text": { "plain": "A highlighted statement." },
+          "column": "inset",
+          "spacing": { "topPx": 24, "bottomPx": 24 }
+        },
+        {
+          "id": "b-container",
+          "type": "container",
+          "blocks": [
+            {
+              "id": "b-container-heading",
+              "type": "heading",
+              "headingLevel": 3,
+              "text": { "plain": "Grouped content" }
+            },
+            { "id": "b-container-image", "type": "image", "assetId": "a-photo-2", "column": "left" }
+          ]
+        },
+        {
+          "id": "b-process",
+          "type": "widget",
+          "widget": {
+            "family": "process",
+            "steps": [
+              {
+                "id": "step-1",
+                "label": { "plain": "Plan" },
+                "content": {
+                  "id": "pn-step-1",
+                  "blocks": [{ "id": "b-step-1", "type": "text", "text": { "plain": "Decide what to build." } }]
+                }
+              },
+              {
+                "id": "step-2",
+                "label": { "plain": "Build" },
+                "content": {
+                  "id": "pn-step-2",
+                  "blocks": [{ "id": "b-step-2", "type": "text", "text": { "plain": "Build it." } }]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "triggers": [
+        {
+          "id": "t-summary-end",
+          "event": { "type": "timelineEnd" },
+          "actions": [{ "type": "runActionGroup", "actionGroupId": "ag-to-results" }]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-mc",
+      "type": "multiple_choice",
+      "prompt": { "plain": "Pick the first option." },
+      "choices": [
+        { "id": "c1", "content": { "plain": "First" }, "feedback": { "text": { "plain": "Yes: the first option." } } },
+        { "id": "c2", "content": { "plain": "Second" } },
+        { "id": "c3", "content": { "plain": "Third" } }
+      ],
+      "correctChoiceId": "c1",
+      "scoring": { "mode": "graded", "correctPoints": 10, "incorrectPoints": 0 },
+      "attempts": 1,
+      "shuffle": true,
+      "feedback": {
+        "correct": { "text": { "plain": "Correct." }, "layerId": "l-q-mc-correct" },
+        "incorrect": { "layerId": "l-q-mc-incorrect" }
+      },
+      "sourceRef": { "id": "synthetic-q-1" }
+    },
+    {
+      "id": "q-mr",
+      "type": "multiple_response",
+      "prompt": { "plain": "Pick the even numbers." },
+      "choices": [
+        { "id": "n1", "content": { "plain": "1" } },
+        { "id": "n2", "content": { "plain": "2" } },
+        { "id": "n3", "content": { "plain": "3" } },
+        { "id": "n4", "content": { "plain": "4" } }
+      ],
+      "correctChoiceIds": ["n2", "n4"],
+      "scoring": { "mode": "graded", "correctPoints": 10, "partialCredit": false }
+    },
+    {
+      "id": "q-tf",
+      "type": "true_false",
+      "prompt": { "plain": "The sky is green." },
+      "correctValue": false,
+      "trueLabel": { "plain": "True" },
+      "falseLabel": { "plain": "False" },
+      "scoring": { "mode": "graded", "correctPoints": 10 },
+      "attempts": "unlimited"
+    },
+    {
+      "id": "q-fib",
+      "type": "fill_in_blank",
+      "prompt": { "plain": "What colour is a clear daytime sky?" },
+      "acceptedAnswers": [{ "text": "blue", "caseSensitive": false }, { "text": "light blue", "caseSensitive": false }],
+      "trimWhitespace": true,
+      "responseVariableId": "v-fib-answer",
+      "scoring": { "mode": "graded", "correctPoints": 10 }
+    },
+    {
+      "id": "q-seq",
+      "type": "sequence",
+      "answeringMethod": "dragAndDrop",
+      "prompt": { "plain": "Order from smallest to largest." },
+      "items": [
+        { "id": "i-ten", "content": { "plain": "10" } },
+        { "id": "i-one", "content": { "plain": "1" } },
+        { "id": "i-hundred", "content": { "plain": "100" } }
+      ],
+      "correctOrder": ["i-one", "i-ten", "i-hundred"],
+      "scoring": { "mode": "graded", "correctPoints": 10 }
+    },
+    {
+      "id": "q-match",
+      "type": "matching",
+      "answeringMethod": "dropdown",
+      "prompt": { "plain": "Match the opposites." },
+      "sources": [{ "id": "m-hot", "content": { "plain": "Hot" } }, { "id": "m-up", "content": { "plain": "Up" } }],
+      "targets": [
+        { "id": "m-cold", "content": { "plain": "Cold" } },
+        { "id": "m-down", "content": { "plain": "Down" } }
+      ],
+      "correctPairs": [{ "sourceId": "m-hot", "targetId": "m-cold" }, { "sourceId": "m-up", "targetId": "m-down" }],
+      "scoring": { "mode": "graded", "correctPoints": 10 }
+    },
+    {
+      "id": "q-num",
+      "type": "numeric",
+      "prompt": { "plain": "Enter a number close to 42." },
+      "answer": { "equals": 42, "tolerance": 0.5 },
+      "scoring": { "mode": "graded", "correctPoints": 5 }
+    },
+    {
+      "id": "q-hot",
+      "type": "hotspot",
+      "prompt": { "plain": "Click the marked area." },
+      "imageAssetId": "a-map",
+      "regions": [
+        { "id": "r-box", "shape": "rectangle", "points": [{ "x": 100, "y": 100 }, { "x": 200, "y": 180 }] },
+        {
+          "id": "r-tri",
+          "shape": "polygon",
+          "points": [{ "x": 400, "y": 100 }, { "x": 480, "y": 220 }, { "x": 320, "y": 220 }]
+        }
+      ],
+      "correctRegionIds": ["r-box"],
+      "scoring": { "mode": "graded", "correctPoints": 5 }
+    },
+    {
+      "id": "q-dnd",
+      "type": "drag_and_drop",
+      "prompt": { "plain": "Drag each item to its group." },
+      "draggables": [
+        { "id": "d-apple", "content": { "plain": "Apple" } },
+        { "id": "d-carrot", "content": { "plain": "Carrot" } }
+      ],
+      "dropTargets": [
+        { "id": "z-fruit", "content": { "plain": "Fruit" } },
+        { "id": "z-veg", "content": { "plain": "Vegetable" } }
+      ],
+      "correctPlacements": [
+        { "draggableId": "d-apple", "dropTargetId": "z-fruit" },
+        { "draggableId": "d-carrot", "dropTargetId": "z-veg" }
+      ],
+      "snapToTarget": true,
+      "returnInvalidDrops": true,
+      "oneItemPerTarget": true,
+      "scoring": { "mode": "graded", "correctPoints": 5 }
+    },
+    {
+      "id": "q-wb",
+      "type": "word_bank",
+      "prompt": { "plain": "Complete the sentence." },
+      "segments": [
+        { "text": "The sky is " },
+        { "blankId": "b1" },
+        { "text": " and grass is " },
+        { "blankId": "b2" },
+        { "text": "." }
+      ],
+      "tokens": [
+        { "id": "w-blue", "content": { "plain": "blue" } },
+        { "id": "w-green", "content": { "plain": "green" } },
+        { "id": "w-red", "content": { "plain": "red" } }
+      ],
+      "correctTokens": [{ "blankId": "b1", "tokenId": "w-blue" }, { "blankId": "b2", "tokenId": "w-green" }],
+      "scoring": { "mode": "graded", "correctPoints": 5 }
+    },
+    {
+      "id": "q-likert",
+      "type": "likert",
+      "prompt": { "plain": "Rate the course." },
+      "statements": [{ "id": "st-useful", "content": { "plain": "The course was useful." } }],
+      "scale": [
+        { "value": 1, "label": "Disagree" },
+        { "value": 2, "label": "Neutral" },
+        { "value": 3, "label": "Agree" }
+      ],
+      "scoring": { "mode": "survey" }
+    },
+    {
+      "id": "q-essay",
+      "type": "essay",
+      "prompt": { "plain": "What will you apply first?" },
+      "maxLength": 2000,
+      "scoring": { "mode": "survey" }
+    },
+    {
+      "id": "q-cat",
+      "type": "categorize",
+      "prompt": { "plain": "Sort each item." },
+      "items": [
+        { "id": "cat-i1", "content": { "plain": "Apple" } },
+        { "id": "cat-i2", "content": { "plain": "Carrot" } }
+      ],
+      "categories": [
+        { "id": "cat-fruit", "content": { "plain": "Fruit" } },
+        { "id": "cat-veg", "content": { "plain": "Vegetable" } }
+      ],
+      "correctAssignments": [
+        { "itemId": "cat-i1", "categoryId": "cat-fruit" },
+        { "itemId": "cat-i2", "categoryId": "cat-veg" }
+      ],
+      "scoring": { "mode": "knowledgeCheck" }
+    },
+    {
+      "id": "q-unresolved",
+      "type": "multiple_choice",
+      "prompt": { "plain": "A question whose answer key could not be recovered." },
+      "choices": [{ "id": "u1", "content": { "plain": "One" } }, { "id": "u2", "content": { "plain": "Two" } }],
+      "answerKeyStatus": "unresolved",
+      "scoring": { "mode": "knowledgeCheck" }
+    }
+  ],
+  "questionPools": [
+    {
+      "id": "pool-extra",
+      "title": "Extra questions",
+      "questionIds": ["q-num", "q-hot", "q-dnd", "q-wb"],
+      "drawCount": 2
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "quiz-final",
+      "title": "Knowledge check",
+      "questionIds": ["q-mc", "q-mr", "q-tf", "q-fib", "q-seq", "q-match"],
+      "poolIds": ["pool-extra"],
+      "passingScore": { "percent": 80 },
+      "attempts": 2,
+      "allowReview": true,
+      "allowRetake": true,
+      "resultsSlideId": "s-results",
+      "reportToLms": true,
+      "introSlideId": "s-welcome",
+      "timeLimitSeconds": 600
+    }
+  ],
+  "actionGroups": [
+    { "id": "ag-to-results", "name": "Go to results", "actions": [{ "type": "goToSlide", "slideId": "s-results" }] }
+  ],
+  "omissions": [
+    {
+      "path": "/slides/1/objects/5",
+      "reason": "unsupported",
+      "message": "Example native object kept as positioned placeholder."
+    },
+    {
+      "path": "/slides/1/triggers/1/actions/0",
+      "reason": "unmapped",
+      "message": "Example native action kept as placeholder."
+    },
+    {
+      "path": "/questions/13",
+      "reason": "unverified",
+      "message": "Example: the source answer key could not be recovered, so no key is emitted."
+    }
+  ],
+  "vendorExtensions": { "custom": { "fixturePurpose": "schema and semantic validation only" } }
+}

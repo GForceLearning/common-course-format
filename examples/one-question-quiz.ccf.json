@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "example-one-question-quiz",
+  "title": "One-question quiz",
+  "language": "en-US",
+  "source": { "format": "synthetic", "artifact": "synthetic" },
+  "canvas": { "layout": "fixed", "width": 1280, "height": 720 },
+  "startSlideId": "s-question",
+  "sections": [
+    { "id": "sec-quiz", "title": "Quiz", "slideIds": ["s-question", "s-results"] }
+  ],
+  "slides": [
+    {
+      "id": "s-question",
+      "title": "Question 1",
+      "kind": "question",
+      "layout": "fixed",
+      "questionId": "q-colour",
+      "objects": [
+        {
+          "id": "o-submit",
+          "name": "Submit button",
+          "type": "button",
+          "bounds": { "x": 1000, "y": 640, "width": 200, "height": 50 },
+          "text": { "plain": "Submit" }
+        }
+      ],
+      "triggers": [
+        {
+          "id": "t-submit",
+          "event": { "type": "click", "objectId": "o-submit" },
+          "actions": [{ "type": "submitQuestion" }]
+        }
+      ],
+      "layers": [
+        {
+          "id": "l-correct",
+          "name": "Correct",
+          "kind": "feedback",
+          "feedbackRole": "correct",
+          "objects": [
+            {
+              "id": "o-correct-continue",
+              "name": "Continue",
+              "type": "button",
+              "bounds": { "x": 540, "y": 400, "width": 200, "height": 50 },
+              "text": { "plain": "Continue" }
+            }
+          ],
+          "triggers": [
+            {
+              "id": "t-correct-continue",
+              "event": { "type": "click", "objectId": "o-correct-continue" },
+              "actions": [{ "type": "hideLayer" }, { "type": "nextSlide" }]
+            }
+          ]
+        },
+        {
+          "id": "l-incorrect",
+          "name": "Incorrect",
+          "kind": "feedback",
+          "feedbackRole": "incorrect"
+        }
+      ]
+    },
+    {
+      "id": "s-results",
+      "title": "Results",
+      "kind": "content",
+      "layout": "fixed",
+      "objects": [
+        {
+          "id": "o-results-text",
+          "name": "Results text",
+          "type": "text",
+          "bounds": { "x": 60, "y": 40, "width": 1160, "height": 80 },
+          "text": { "plain": "Thanks for taking the quiz." }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-colour",
+      "type": "multiple_choice",
+      "prompt": { "plain": "Which colour do you get by mixing blue and yellow?" },
+      "choices": [
+        { "id": "c-green", "content": { "plain": "Green" } },
+        { "id": "c-purple", "content": { "plain": "Purple" } },
+        { "id": "c-orange", "content": { "plain": "Orange" } }
+      ],
+      "correctChoiceId": "c-green",
+      "scoring": { "mode": "graded", "correctPoints": 10, "incorrectPoints": 0 },
+      "attempts": 1,
+      "shuffle": true,
+      "feedback": {
+        "correct": { "text": { "plain": "Correct." }, "layerId": "l-correct" },
+        "incorrect": { "layerId": "l-incorrect" }
+      }
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "quiz-main",
+      "title": "Colour check",
+      "questionIds": ["q-colour"],
+      "passingScore": { "percent": 100 },
+      "attempts": 2,
+      "allowReview": true,
+      "allowRetake": true,
+      "resultsSlideId": "s-results",
+      "reportToLms": true
+    }
+  ]
+}

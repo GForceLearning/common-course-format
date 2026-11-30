@@ -1,0 +1,23 @@
+{
+  "name": "@happyalien/ccf",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Common Course Format (CCF): an open JSON format for e-learning courses. JSON Schema, examples and a validator.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "ccf-validate": "tools/validate.mjs" },
+  "exports": {
+    ".": "./tools/validate.mjs",
+    "./schema/*": "./schema/*"
+  },
+  "files": ["schema/", "tools/validate.mjs", "LICENSE", "LICENSE-docs.md"],
+  "scripts": {
+    "test": "node --test tools/validate.test.mjs",
+    "validate": "node tools/validate.mjs examples/*.ccf.json"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  }
+}
