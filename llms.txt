@@ -1,0 +1,26 @@
+# Common Course Format (CCF)
+
+> CCF is an open JSON format for e-learning courses: slides, layers, objects, triggers, variables, questions, quizzes and tracking, whatever authoring tool the course was built in. Draft 0.1. A course file is valid only if it passes the JSON Schema (2020-12) below; objects are closed, absent means unknown, and parts refer to each other by id.
+
+Read AGENTS.md first: it has the rules an agent must follow to write a valid course, the smallest valid course, and how to run the validator.
+
+## Docs
+
+- [Agent instructions](https://github.com/GForceLearning/common-course-format/blob/main/AGENTS.md): rules for writing CCF, the shapes you need, and how to work on this repository
+- [Format guide](https://github.com/GForceLearning/common-course-format/blob/main/README.md): what each top-level field holds, versioning and licences
+- [Contributing](https://github.com/GForceLearning/common-course-format/blob/main/CONTRIBUTING.md): how schema changes are proposed and approved, DCO sign-off
+
+## Schema
+
+- [JSON Schema](https://github.com/GForceLearning/common-course-format/blob/main/schema/ccf-0.1.schema.json): the authority on every field; also published at https://xogogy.com/format/ccf-0.1.schema.json
+
+## Examples
+
+- [First course](https://github.com/GForceLearning/common-course-format/blob/main/examples/first-course.ccf.json): two slides and a navigation trigger
+- [One-question quiz](https://github.com/GForceLearning/common-course-format/blob/main/examples/one-question-quiz.ccf.json): a question with feedback layers, a quiz and a results slide
+- [Reference course](https://github.com/GForceLearning/common-course-format/blob/main/examples/reference-course.ccf.json): every question type and the main constructs
+
+## Optional
+
+- [Validator](https://github.com/GForceLearning/common-course-format/blob/main/tools/validate.mjs): Node script; `node tools/validate.mjs course.ccf.json`
+- [Changelog](https://github.com/GForceLearning/common-course-format/blob/main/CHANGELOG.md): schema versions and what changed

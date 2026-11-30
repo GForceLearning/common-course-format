@@ -1,7 +1,8 @@
 // Every file in examples/ must validate; every file in examples/invalid/ must not.
+// Every JSON example in AGENTS.md must validate too, so the agent instructions can't drift from the schema.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createValidator, validateFile } from './validate.mjs';
@@ -26,3 +27,17 @@ for (const file of list('examples/invalid')) {
     assert.equal(valid, false, 'expected this file to fail validation');
   });
 }
+
+const agentDoc = readFileSync(join(root, 'AGENTS.md'), 'utf8');
+const agentExamples = [...agentDoc.matchAll(/```json\n([\s\S]*?)\n```/g)].map((m) => m[1]);
+
+test('AGENTS.md has at least one JSON example', () => {
+  assert.ok(agentExamples.length > 0);
+});
+
+agentExamples.forEach((text, i) => {
+  test(`valid: AGENTS.md JSON example ${i + 1}`, () => {
+    const ok = validate(JSON.parse(text));
+    assert.equal(ok, true, JSON.stringify(validate.errors, null, 2));
+  });
+});

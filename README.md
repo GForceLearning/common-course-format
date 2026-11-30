@@ -52,7 +52,7 @@ A course needs only `schemaVersion`, `id`, `title`, `source`, `canvas` and `slid
 | `layouts` | Named slide layouts with placeholders. |
 | `tracking` | What the course reports to a learning system (completion, score) as recorded by the source. Recording it says nothing about how any learning system behaves. |
 | `variables` | Course variables: name, type and starting value. |
-| `assets` | The files the course uses (images, audio, video, fonts): each has an id, a path under `assets/`, a type and alt text. |
+| `assets` | The files the course uses (images, audio, video, fonts): each has an id, a type, a `uri` (usually a path under `assets/`) and alt text. |
 | `sections` | Ordered groups of slides (scenes, chapters, modules). |
 | `startSlideId` | Which slide the course opens on. |
 | `slides` | The slides, in presentation order: their objects, layers, triggers, timeline, notes and background. |
@@ -108,6 +108,10 @@ The validator checks shape only. Some rules a schema cannot express, such as "ev
 - `schemaVersion` in each document is the version it was written against (`0.1.0` today).
 - The schema file name carries its major.minor version: `ccf-0.1.schema.json`. A new version gets a new file; old ones stay.
 - During 0.x, additive changes (new optional fields) are released as patch versions. A change that makes existing files invalid raises the minor version and is announced.
+
+## For AI agents
+
+[AGENTS.md](AGENTS.md) tells an AI agent how to write a valid CCF course and how to work on this repository. [llms.txt](llms.txt) indexes the files an agent should read.
 
 ## Contributing
 
