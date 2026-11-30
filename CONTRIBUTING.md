@@ -4,7 +4,7 @@ Thanks for helping. CCF is only useful if it describes real courses well, so rep
 
 ## How decisions are made
 
-CCF is an open format with a small set of maintainers at Happy Alien AI. Anyone can propose a change; the maintainers decide what goes into the schema and when. That keeps the format coherent and keeps a release from breaking the files people already have.
+CCF is an open format with a small set of maintainers at GForce Learning. Anyone can propose a change; the maintainers decide what goes into the schema and when. That keeps the format coherent and keeps a release from breaking the files people already have.
 
 - **Questions and ideas:** open a discussion or an issue.
 - **A change to the schema:** open an issue with the *Schema change proposal* template first, before any pull request. Say which tool or course needs it, show a small example document, and say whether existing files stay valid.

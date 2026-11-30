@@ -6,7 +6,7 @@
 
 This repository holds the format itself: the JSON Schema, this guide, example courses and a small validator. It holds no importer, converter or player.
 
-CCF is maintained by Happy Alien AI, Inc. and is the file format [Xogogy](https://xogogy.com) saves. Anyone may read it, write it or build tools for it, free.
+CCF is maintained by GForce Learning Corp and is the file format [Xogogy](https://xogogy.com) saves. Anyone may read it, write it or build tools for it, free.
 
 ## Why CCF
 
@@ -102,6 +102,10 @@ node tools/validate.mjs path/to/course.ccf.json
 It prints `ok` or `FAIL` with the reasons, and exits with 1 when any file is invalid.
 
 The validator checks shape only. Some rules a schema cannot express, such as "every id a trigger names exists"; those are described in the schema's descriptions and are not yet checked here (see the open issues).
+
+### Testing in Xogogy
+
+[Xogogy](https://xogogy.com), the desktop app that saves CCF, also checks those rules: that every id a course refers to exists and that no id is used twice. Put `course.ccf.json` in a folder and run `xogogy validate <folder>` from its command line. You don't need Xogogy to use CCF; the schema and the validator here are enough to check a file's shape.
 
 ## Versioning
 

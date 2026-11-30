@@ -23,4 +23,5 @@ Read AGENTS.md first: it has the rules an agent must follow to write a valid cou
 ## Optional
 
 - [Validator](https://github.com/GForceLearning/common-course-format/blob/main/tools/validate.mjs): Node script; `node tools/validate.mjs course.ccf.json`
+- [Xogogy](https://xogogy.com): desktop app that saves CCF; `xogogy validate <folder>` also checks that referenced ids exist and none is used twice
 - [Changelog](https://github.com/GForceLearning/common-course-format/blob/main/CHANGELOG.md): schema versions and what changed
