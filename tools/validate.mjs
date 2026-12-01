@@ -5,8 +5,9 @@
 //   node tools/validate.mjs examples/*.ccf.json
 //
 // Exit code 0 when every file is valid, 1 when any file is invalid, 2 on a usage error.
-// This checks the shape of a document only. It does not check that ids a document
-// refers to exist (see the open issue on cross-reference checks).
+// This checks the shape of a document against the schema, and then checks that
+// every id a document refers to actually exists (a second pass, since a JSON
+// Schema cannot express cross-references).
 
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -31,6 +32,144 @@ export function createValidator(schemaPath = SCHEMA_PATH) {
   return ajv.compile(schema);
 }
 
+// Field name -> the kind of id it must name. Singular and plural forms share
+// a kind, as do the suffixed variants (resultsSlideId, imageAssetId, ...).
+// Only fields whose targets are collections named at the top level of a
+// document are listed here; ids that live inside a nested construct (choice
+// ids, cue point ids, block ids inside a question and the like) are out of
+// scope for this pass.
+const REFERENCE_TARGETS = {
+  startSlideId: 'slide',
+  slideId: 'slide',
+  introSlideId: 'slide',
+  resultsSlideId: 'slide',
+  linkSlideId: 'slide',
+  slideIds: 'slide',
+  sectionId: 'section',
+  questionId: 'question',
+  questionIds: 'question',
+  quizId: 'quiz',
+  reportedQuizId: 'quiz',
+  poolId: 'pool',
+  poolIds: 'pool',
+  layerId: 'layer',
+  passLayerId: 'layer',
+  failLayerId: 'layer',
+  assetId: 'asset',
+  assetIds: 'asset',
+  imageAssetId: 'asset',
+  mediaAssetId: 'asset',
+  transcriptAssetId: 'asset',
+  posterAssetId: 'asset',
+  coverImageAssetId: 'asset',
+  captionsAssetId: 'asset',
+  entryAssetId: 'asset',
+  avatarAssetId: 'asset',
+  objectId: 'object',
+  targetObjectId: 'object',
+  highlightObjectId: 'object',
+  acceptObjectIds: 'object',
+  hideBaseObjectIds: 'object',
+  blockId: 'block',
+  actionGroupId: 'actionGroup',
+  layoutId: 'layout',
+  variableId: 'variable',
+  responseVariableId: 'variable',
+};
+
+// The top-level collections each kind of id lives in.
+const ID_COLLECTIONS = {
+  slide: 'slides',
+  section: 'sections',
+  question: 'questions',
+  quiz: 'quizzes',
+  pool: 'questionPools',
+  asset: 'assets',
+  actionGroup: 'actionGroups',
+  layout: 'layouts',
+  variable: 'variables',
+};
+
+function collectDefinedIds(doc) {
+  const defined = {};
+  for (const [kind, collection] of Object.entries(ID_COLLECTIONS)) {
+    defined[kind] = new Set(
+      (doc[collection] ?? []).map((entry) => entry?.id).filter((id) => typeof id === 'string'),
+    );
+  }
+  defined.layer = new Set();
+  defined.object = new Set();
+  defined.block = new Set();
+  // Layers, objects and blocks are nested inside slides (and inside layers
+  // themselves), so collect them by walking the whole document. A layer id
+  // is checked against every layer in the document, not just the layers of
+  // the slide that names it; scoping it per slide is a refinement for later.
+  const walk = (node) => {
+    if (Array.isArray(node)) {
+      node.forEach(walk);
+      return;
+    }
+    if (node && typeof node === 'object') {
+      for (const [key, value] of Object.entries(node)) {
+        if (key === 'layers' && Array.isArray(value)) {
+          value.forEach((layer) => {
+            if (typeof layer?.id === 'string') defined.layer.add(layer.id);
+          });
+        }
+        if (key === 'objects' && Array.isArray(value)) {
+          value.forEach((object) => {
+            if (typeof object?.id === 'string') defined.object.add(object.id);
+          });
+        }
+        if (key === 'blocks' && Array.isArray(value)) {
+          value.forEach((block) => {
+            if (typeof block?.id === 'string') defined.block.add(block.id);
+          });
+        }
+        walk(value);
+      }
+    }
+  };
+  walk(doc);
+  return defined;
+}
+
+// Reports every reference to an id that no entry in the document defines.
+// Returns errors shaped like Ajv errors ({ instancePath, message }), with
+// instancePath pointing at the dangling reference itself.
+export function checkReferences(doc) {
+  const defined = collectDefinedIds(doc);
+  const errors = [];
+  const walk = (node, path) => {
+    if (Array.isArray(node)) {
+      node.forEach((entry, index) => walk(entry, `${path}/${index}`));
+      return;
+    }
+    if (node && typeof node === 'object') {
+      for (const [key, value] of Object.entries(node)) {
+        const kind = REFERENCE_TARGETS[key];
+        if (kind) {
+          const values = Array.isArray(value) ? value : [value];
+          values.forEach((id, index) => {
+            const instancePath = Array.isArray(value)
+              ? `${path}/${key}/${index}`
+              : `${path}/${key}`;
+            if (typeof id === 'string' && !defined[kind].has(id)) {
+              errors.push({
+                instancePath,
+                message: `dangling reference: no ${kind} with id "${id}"`,
+              });
+            }
+          });
+        }
+        walk(value, `${path}/${key}`);
+      }
+    }
+  };
+  walk(doc, '');
+  return errors;
+}
+
 export function validateFile(validate, file) {
   let doc;
   try {
@@ -39,7 +178,11 @@ export function validateFile(validate, file) {
     return { valid: false, errors: [{ instancePath: '', message: `not readable JSON: ${err.message}` }] };
   }
   const valid = validate(doc);
-  return { valid, errors: valid ? [] : validate.errors };
+  if (!valid) return { valid, errors: validate.errors };
+  // Schema-valid documents still fail when they name an id that does not
+  // exist anywhere in the document.
+  const referenceErrors = checkReferences(doc);
+  return { valid: referenceErrors.length === 0, errors: referenceErrors };
 }
 
 function main(argv) {
