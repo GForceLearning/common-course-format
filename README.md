@@ -101,7 +101,7 @@ node tools/validate.mjs path/to/course.ccf.json
 
 It prints `ok` or `FAIL` with the reasons, and exits with 1 when any file is invalid.
 
-The validator checks shape only. Some rules a schema cannot express, such as "every id a trigger names exists"; those are described in the schema's descriptions and are not yet checked here (see the open issues).
+The validator checks shape against the schema, and then checks that every id a document refers to exists (slide, section, question, quiz, pool, layer, asset, object, action group, layout and variable ids). Some rules a schema cannot express are still described only in the schema's descriptions.
 
 ### Testing in Xogogy
 
