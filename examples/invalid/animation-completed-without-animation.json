@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "0.1.1",
+  "id": "invalid-example",
+  "title": "animationCompleted names no animation",
+  "source": {
+    "format": "synthetic",
+    "artifact": "synthetic"
+  },
+  "canvas": {
+    "layout": "fixed",
+    "width": 1280,
+    "height": 720
+  },
+  "slides": [
+    {
+      "id": "s-1",
+      "kind": "content",
+      "layout": "fixed",
+      "objects": [
+        {
+          "id": "o-badge",
+          "type": "shape",
+          "bounds": {
+            "x": 540,
+            "y": 260,
+            "width": 200,
+            "height": 200
+          },
+          "shape": {
+            "kind": "ellipse"
+          },
+          "animations": {
+            "entrance": {
+              "effect": "fade"
+            }
+          }
+        }
+      ],
+      "triggers": [
+        {
+          "id": "t-1",
+          "event": {
+            "type": "animationCompleted",
+            "objectId": "o-badge"
+          },
+          "actions": [
+            {
+              "type": "nextSlide"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

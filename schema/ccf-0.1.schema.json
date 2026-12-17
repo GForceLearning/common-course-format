@@ -120,11 +120,13 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["themeColor"],
-      "description": "Reference to a theme palette slot, resolved against Theme.colors at render time so a theme change recolours every referencing object. Modifiers apply in this order: lumMod multiplies the HSL lightness, then lumOff adds to it (each clamped to 0..1), then alpha sets opacity. The referenced slot must be defined in Theme.colors (semantic rule).",
+      "description": "Reference to a theme palette slot, resolved against Theme.colors at render time so a theme change recolours every referencing object. Modifiers apply in this order: tint, then shade, each on the slot colour's linear-light (sRGB-decoded) channels with the result rounded to 8 bits; then lumMod multiplies the HSL lightness, then lumOff adds to it (each clamped to 0..1), then alpha sets opacity. The referenced slot must be defined in Theme.colors (semantic rule).",
       "properties": {
         "themeColor": { "$ref": "#/$defs/ThemeColorSlot" },
         "lumMod": { "type": "number", "minimum": 0, "maximum": 10, "description": "Lightness multiplier (DrawingML lumMod / 100000), e.g. 0.75 for 25% darker." },
         "lumOff": { "type": "number", "minimum": -1, "maximum": 1, "description": "Lightness offset added after lumMod (DrawingML lumOff / 100000), e.g. 0.4 with lumMod 0.6 for 40% lighter." },
+        "tint": { "$ref": "#/$defs/Fraction", "description": "Tint toward white in linear light (DrawingML tint / 100000): each linear channel c becomes c * tint + (1 - tint). 1 is the slot colour itself." },
+        "shade": { "$ref": "#/$defs/Fraction", "description": "Shade toward black in linear light (DrawingML shade / 100000), applied after tint: each linear channel c becomes c * shade. 1 is the slot colour itself." },
         "alpha": { "$ref": "#/$defs/Fraction", "description": "Opacity 0..1; absent means the slot colour is used as it is." }
       }
     },
@@ -451,6 +453,10 @@
         "playbarPosition": {
           "enum": ["bottom", "top"],
           "description": "Player control bar position when stated by the source or author."
+        },
+        "direction": {
+          "enum": ["ltr", "rtl"],
+          "description": "Direction of the player chrome only (header, sidebar and menu side, control bar order), when stated by the source or author: rtl mirrors the chrome. It never changes the direction of slide text, which follows Course.textDirection and the text's own direction. Absent: not stated; the chrome follows Course.textDirection as before."
         },
         "buttonStyle": {
           "enum": ["standard", "filled", "outline", "pill"],
@@ -1745,9 +1751,31 @@
       "additionalProperties": false,
       "required": ["effect"],
       "properties": {
-        "effect": { "enum": ["none", "fade", "push", "wipe", "cover", "uncover", "zoom", "morph", "other"] },
+        "effect": {
+          "enum": ["none", "fade", "push", "wipe", "cover", "uncover", "zoom", "morph", "other", "split", "randomBars", "circle", "diamond", "plus", "box", "newsflash", "dissolve", "checkerboard", "blinds", "clock"],
+          "description": "The transition effect. box is Storyline's In and Out (told apart by origin). other keeps an unmapped source effect in nativeEffect with an omission. Which options each effect takes is stated on each option field."
+        },
         "nativeEffect": { "type": "string" },
-        "direction": { "enum": ["left", "right", "up", "down"] },
+        "direction": {
+          "enum": ["left", "right", "up", "down", "upLeft", "upRight", "downLeft", "downRight"],
+          "description": "The way the moving slide travels: the incoming slide for push, cover and wipe's edge, the outgoing slide for uncover. Diagonals apply to push, cover and uncover. Absent: the engine profile decides."
+        },
+        "orientation": {
+          "enum": ["horizontal", "vertical"],
+          "description": "split, randomBars, blinds and checkerboard only. Absent: the engine profile decides."
+        },
+        "origin": {
+          "enum": ["center", "edges"],
+          "description": "split, circle, diamond, plus and box only: the shape grows from the center or closes in from the edges (Storyline Out = center, In = edges). Absent: the engine profile decides."
+        },
+        "rotation": {
+          "enum": ["clockwise", "counterclockwise"],
+          "description": "clock and newsflash only. Absent: the engine profile decides."
+        },
+        "throughBlack": {
+          "const": true,
+          "description": "fade only: fade out to black, then in from black. Absent: a direct cross-fade."
+        },
         "durationSeconds": { "$ref": "#/$defs/Seconds" }
       }
     },
@@ -1800,6 +1828,10 @@
           "description": "Objects of the slide's base layer hidden while this layer is shown (Storyline: Hide objects on base layer, published as hideobjectsondisplay). Absent: this layer hides no single base object. Each id names an object on the same slide's base layer."
         },
         "durationSeconds": { "$ref": "#/$defs/Seconds" },
+        "transition": {
+          "$ref": "#/$defs/Transition",
+          "description": "How the layer enters when it is shown (Storyline layer transition). Absent: the layer appears at once."
+        },
         "background": { "$ref": "#/$defs/Background" },
         "objects": { "type": "array", "items": { "$ref": "#/$defs/SlideObject" } },
         "blocks": {
@@ -2373,7 +2405,30 @@
       "required": ["effect"],
       "properties": {
         "effect": {
-          "enum": ["fade", "fly", "float", "grow", "shrink", "growShrink", "wipe", "split", "zoom", "spin", "other"]
+          "enum": [
+            "fade",
+            "fly",
+            "float",
+            "grow",
+            "shrink",
+            "growShrink",
+            "wipe",
+            "split",
+            "zoom",
+            "spin",
+            "other",
+            "bounce",
+            "swivel",
+            "wheel",
+            "randomBars",
+            "shape",
+            "spinGrow",
+            "growSpin",
+            "flip",
+            "drop",
+            "blur",
+            "roll"
+          ]
         },
         "nativeEffect": { "type": "string" },
         "direction": {
@@ -2387,12 +2442,38 @@
             "horizontalIn",
             "horizontalOut",
             "ascending",
-            "descending"
+            "descending",
+            "topLeft",
+            "topRight",
+            "bottomLeft",
+            "bottomRight",
+            "clockwise",
+            "counterClockwise",
+            "in",
+            "out"
           ]
         },
         "durationSeconds": { "$ref": "#/$defs/Seconds" },
         "delaySeconds": { "$ref": "#/$defs/Seconds" },
-        "easing": { "enum": ["linear", "easeIn", "easeOut", "easeInOut"] }
+        "easing": { "enum": ["linear", "easeIn", "easeOut", "easeInOut"] },
+        "origin": {
+          "enum": ["objectCenter", "slideCenter"],
+          "description": "Where a scaling effect (zoom, grow, shrink, spinGrow, growSpin) scales from. Absent means unknown; the player uses the object centre."
+        },
+        "sequence": {
+          "enum": ["asOneObject", "byParagraph"],
+          "description": "Text objects: play the effect on the whole object, or on each paragraph in turn over durationSeconds."
+        },
+        "turns": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "description": "Turning effects (spin, spinGrow): how many full turns the effect makes. Absent means unknown; the player makes one turn."
+        },
+        "easingCurve": {
+          "enum": ["sine", "quad", "cubic", "quart", "quint", "expo", "circ", "back", "elastic", "bounce"],
+          "description": "Shape of the easing curve; easing says which end eases. Absent keeps the plain cubic-bezier ease of the easing value. Ignored when easing is linear."
+        }
       }
     },
     "EmphasisEffect": {
@@ -2401,12 +2482,52 @@
       "required": ["id", "effect"],
       "properties": {
         "id": { "$ref": "#/$defs/Id" },
-        "effect": { "enum": ["pulse", "bounce", "spin", "other"] },
+        "effect": {
+          "enum": [
+            "pulse",
+            "bounce",
+            "spin",
+            "other",
+            "teeter",
+            "wobble",
+            "shake",
+            "swing",
+            "tada",
+            "heartbeat",
+            "flash",
+            "glow",
+            "bob",
+            "growShrink",
+            "grow",
+            "shrink",
+            "tilt",
+            "tiltAndGrow",
+            "float",
+            "elastic",
+            "rotate"
+          ]
+        },
         "nativeEffect": { "type": "string" },
         "durationSeconds": { "$ref": "#/$defs/Seconds" },
         "intensity": { "enum": ["low", "medium", "high"] },
-        "easing": { "enum": ["linear", "easeIn", "easeOut", "easeInOut"] }
-      }
+        "easing": { "enum": ["linear", "easeIn", "easeOut", "easeInOut"] },
+        "repeatCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Times the effect plays in a row each time it is started. Absent means once."
+        },
+        "loop": {
+          "type": "boolean",
+          "description": "true: the effect repeats until the object is hidden, the slide is left or the player is paused. Not with repeatCount."
+        },
+        "delaySeconds": { "$ref": "#/$defs/Seconds" },
+        "easingCurve": {
+          "enum": ["sine", "quad", "cubic", "quart", "quint", "expo", "circ", "back", "elastic", "bounce"],
+          "description": "Shape of the easing curve; easing says which end eases. Absent keeps the plain cubic-bezier ease of the easing value. Ignored when easing is linear."
+        }
+      },
+      "not": { "required": ["repeatCount", "loop"], "properties": { "loop": { "const": true } } }
     },
     "MotionPath": {
       "type": "object",
@@ -2433,6 +2554,10 @@
         "relativeStart": { "type": "boolean" },
         "orientToPath": { "type": "boolean" },
         "easing": { "enum": ["linear", "easeIn", "easeOut", "easeInOut"] },
+        "easingCurve": {
+          "enum": ["sine", "quad", "cubic", "quart", "quint", "expo", "circ", "back", "elastic", "bounce"],
+          "description": "Shape of the easing curve; easing says which end eases. Absent keeps the plain cubic-bezier ease of the easing value. Ignored when easing is linear."
+        },
         "sourceRef": { "$ref": "#/$defs/SourceRef" }
       }
     },
@@ -2964,7 +3089,8 @@
             "playerNext",
             "playerPrevious",
             "playerSubmit",
-            "questionSubmitted"
+            "questionSubmitted",
+            "animationCompleted"
           ]
         },
         "objectId": { "$ref": "#/$defs/Id" },
@@ -2981,6 +3107,18 @@
         "keyCaseSensitive": { "type": "boolean" },
         "cuePointId": { "$ref": "#/$defs/Id" },
         "bookmarkId": { "$ref": "#/$defs/Id" },
+        "animation": {
+          "enum": ["entrance", "exit"],
+          "description": "animationCompleted only: the object's entrance or exit finished."
+        },
+        "emphasisId": {
+          "$ref": "#/$defs/Id",
+          "description": "animationCompleted only: an entry of the object's animations.emphasis finished."
+        },
+        "motionPathId": {
+          "$ref": "#/$defs/Id",
+          "description": "animationCompleted only: an entry of the object's animations.motionPaths finished."
+        },
         "nativeEvent": {
           "type": "string",
           "minLength": 1,
@@ -2988,6 +3126,16 @@
         }
       },
       "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "animationCompleted" } } },
+          "then": {
+            "required": ["objectId"],
+            "oneOf": [{ "required": ["animation"] }, { "required": ["emphasisId"] }, { "required": ["motionPathId"] }]
+          },
+          "else": {
+            "not": { "anyOf": [{ "required": ["animation"] }, { "required": ["emphasisId"] }, { "required": ["motionPathId"] }] }
+          }
+        },
         {
           "if": { "properties": { "type": { "const": "mediaBookmark" } } },
           "then": { "required": ["bookmarkId"] },

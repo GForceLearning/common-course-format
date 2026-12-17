@@ -1,0 +1,506 @@
+{
+  "schemaVersion": "0.1.1",
+  "id": "transitions-and-animations",
+  "title": "Transitions and animations",
+  "language": "en-US",
+  "source": {
+    "format": "synthetic",
+    "artifact": "synthetic"
+  },
+  "canvas": {
+    "layout": "fixed",
+    "width": 1280,
+    "height": 720
+  },
+  "player": {
+    "direction": "ltr"
+  },
+  "theme": {
+    "colors": {
+      "dark1": "#1A1A1A",
+      "light1": "#FFFFFF",
+      "accent1": "#1F4E79",
+      "accent2": "#2E7D32"
+    }
+  },
+  "variables": [
+    {
+      "id": "v-badge-seen",
+      "name": "BadgeSeen",
+      "type": "boolean",
+      "kind": "user",
+      "defaultValue": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-motion",
+      "title": "Motion",
+      "slideIds": [
+        "s-intro",
+        "s-spin",
+        "s-shapes"
+      ]
+    }
+  ],
+  "startSlideId": "s-intro",
+  "slides": [
+    {
+      "id": "s-intro",
+      "kind": "content",
+      "layout": "fixed",
+      "title": "Entrances, emphasis and paths",
+      "transition": {
+        "effect": "fade",
+        "throughBlack": true,
+        "durationSeconds": 0.8
+      },
+      "background": {
+        "fill": {
+          "type": "solid",
+          "color": {
+            "themeColor": "accent1",
+            "tint": 0.2
+          }
+        }
+      },
+      "objects": [
+        {
+          "id": "o-title",
+          "type": "text",
+          "bounds": {
+            "x": 80,
+            "y": 40,
+            "width": 1120,
+            "height": 80
+          },
+          "text": {
+            "plain": "Watch the badge",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "Watch the badge",
+                    "style": {
+                      "fontSizePt": 40,
+                      "bold": true,
+                      "color": {
+                        "themeColor": "accent1",
+                        "shade": 0.5
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "animations": {
+            "entrance": {
+              "effect": "fly",
+              "direction": "topLeft",
+              "durationSeconds": 0.6,
+              "easing": "easeOut",
+              "easingCurve": "back"
+            }
+          }
+        },
+        {
+          "id": "o-badge",
+          "type": "shape",
+          "bounds": {
+            "x": 540,
+            "y": 220,
+            "width": 200,
+            "height": 200
+          },
+          "shape": {
+            "kind": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": {
+                "themeColor": "accent2"
+              }
+            }
+          },
+          "states": [
+            {
+              "name": "Seen",
+              "fill": {
+                "type": "solid",
+                "color": {
+                  "themeColor": "accent2",
+                  "shade": 0.6
+                }
+              }
+            }
+          ],
+          "animations": {
+            "entrance": {
+              "effect": "spinGrow",
+              "origin": "slideCenter",
+              "turns": 1.5,
+              "durationSeconds": 1,
+              "easing": "easeOut",
+              "easingCurve": "cubic"
+            },
+            "exit": {
+              "effect": "drop",
+              "direction": "bottom",
+              "durationSeconds": 0.5
+            },
+            "emphasis": [
+              {
+                "id": "em-tada",
+                "effect": "tada",
+                "durationSeconds": 0.8,
+                "repeatCount": 2,
+                "easing": "easeInOut",
+                "easingCurve": "sine"
+              },
+              {
+                "id": "em-glow",
+                "effect": "glow",
+                "durationSeconds": 1.2,
+                "loop": true,
+                "delaySeconds": 0.5
+              }
+            ]
+          },
+          "accessibility": {
+            "altText": "A green badge"
+          }
+        },
+        {
+          "id": "o-arrow",
+          "type": "shape",
+          "bounds": {
+            "x": 120,
+            "y": 520,
+            "width": 120,
+            "height": 60
+          },
+          "shape": {
+            "kind": "arrow",
+            "fill": {
+              "type": "solid",
+              "color": {
+                "themeColor": "accent1",
+                "lumMod": 0.75
+              }
+            }
+          },
+          "animations": {
+            "motionPaths": [
+              {
+                "id": "mp-across",
+                "path": "line",
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 900,
+                    "y": 0
+                  }
+                ],
+                "durationSeconds": 2,
+                "easing": "easeInOut",
+                "easingCurve": "quad"
+              }
+            ]
+          }
+        },
+        {
+          "id": "o-done",
+          "type": "text",
+          "bounds": {
+            "x": 840,
+            "y": 600,
+            "width": 360,
+            "height": 60
+          },
+          "text": {
+            "plain": "The arrow has arrived."
+          },
+          "initiallyHidden": true
+        },
+        {
+          "id": "o-tip-button",
+          "type": "button",
+          "bounds": {
+            "x": 80,
+            "y": 620,
+            "width": 200,
+            "height": 56
+          },
+          "text": {
+            "plain": "Show tip"
+          }
+        }
+      ],
+      "layers": [
+        {
+          "id": "l-tip",
+          "kind": "layer",
+          "name": "Tip",
+          "transition": {
+            "effect": "box",
+            "origin": "edges",
+            "durationSeconds": 0.5
+          },
+          "objects": [
+            {
+              "id": "o-tip",
+              "type": "text",
+              "bounds": {
+                "x": 340,
+                "y": 160,
+                "width": 600,
+                "height": 120
+              },
+              "text": {
+                "plain": "The badge glows until you leave the slide."
+              }
+            }
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "id": "t-after-entrance",
+          "event": {
+            "type": "animationCompleted",
+            "objectId": "o-badge",
+            "animation": "entrance"
+          },
+          "actions": [
+            {
+              "type": "emphasize",
+              "objectId": "o-badge",
+              "emphasisId": "em-tada"
+            }
+          ]
+        },
+        {
+          "id": "t-after-tada",
+          "event": {
+            "type": "animationCompleted",
+            "objectId": "o-badge",
+            "emphasisId": "em-tada"
+          },
+          "actions": [
+            {
+              "type": "setVariable",
+              "variableId": "v-badge-seen",
+              "operator": "assign",
+              "value": {
+                "literal": true
+              }
+            },
+            {
+              "type": "setState",
+              "objectId": "o-badge",
+              "state": "Seen"
+            },
+            {
+              "type": "moveAlongPath",
+              "objectId": "o-arrow",
+              "motionPathId": "mp-across"
+            }
+          ]
+        },
+        {
+          "id": "t-after-path",
+          "event": {
+            "type": "animationCompleted",
+            "objectId": "o-arrow",
+            "motionPathId": "mp-across"
+          },
+          "actions": [
+            {
+              "type": "showObject",
+              "objectId": "o-done"
+            }
+          ]
+        },
+        {
+          "id": "t-tip",
+          "event": {
+            "type": "click",
+            "objectId": "o-tip-button"
+          },
+          "actions": [
+            {
+              "type": "if",
+              "condition": {
+                "left": {
+                  "variableId": "v-badge-seen"
+                },
+                "operator": "eq",
+                "right": {
+                  "literal": true
+                }
+              },
+              "then": [
+                {
+                  "type": "showLayer",
+                  "layerId": "l-tip"
+                },
+                {
+                  "type": "emphasize",
+                  "objectId": "o-badge",
+                  "emphasisId": "em-glow"
+                }
+              ],
+              "else": [
+                {
+                  "type": "emphasize",
+                  "objectId": "o-badge",
+                  "emphasisId": "em-tada"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s-spin",
+      "kind": "content",
+      "layout": "fixed",
+      "title": "Paragraph by paragraph",
+      "transition": {
+        "effect": "push",
+        "direction": "downRight",
+        "durationSeconds": 0.8
+      },
+      "objects": [
+        {
+          "id": "o-steps",
+          "type": "text",
+          "bounds": {
+            "x": 120,
+            "y": 120,
+            "width": 1040,
+            "height": 360
+          },
+          "text": {
+            "plain": "First step\nSecond step\nThird step"
+          },
+          "animations": {
+            "entrance": {
+              "effect": "wipe",
+              "direction": "left",
+              "sequence": "byParagraph",
+              "durationSeconds": 1.5
+            }
+          }
+        },
+        {
+          "id": "o-wheel",
+          "type": "shape",
+          "bounds": {
+            "x": 1000,
+            "y": 520,
+            "width": 120,
+            "height": 120
+          },
+          "shape": {
+            "kind": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": {
+                "themeColor": "accent2",
+                "tint": 0.5
+              }
+            }
+          },
+          "animations": {
+            "entrance": {
+              "effect": "wheel",
+              "direction": "clockwise",
+              "durationSeconds": 1
+            },
+            "emphasis": [
+              {
+                "id": "em-wobble",
+                "effect": "wobble",
+                "intensity": "medium",
+                "durationSeconds": 0.6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s-shapes",
+      "kind": "content",
+      "layout": "fixed",
+      "title": "Shape transitions",
+      "transition": {
+        "effect": "clock",
+        "rotation": "counterclockwise",
+        "durationSeconds": 1
+      },
+      "objects": [
+        {
+          "id": "o-shapes-title",
+          "type": "text",
+          "bounds": {
+            "x": 80,
+            "y": 280,
+            "width": 1120,
+            "height": 160
+          },
+          "text": {
+            "plain": "The end"
+          }
+        }
+      ],
+      "layers": [
+        {
+          "id": "l-split",
+          "kind": "layer",
+          "name": "Split layer",
+          "transition": {
+            "effect": "split",
+            "orientation": "vertical",
+            "origin": "center",
+            "durationSeconds": 0.6
+          },
+          "objects": [
+            {
+              "id": "o-split-text",
+              "type": "text",
+              "bounds": {
+                "x": 340,
+                "y": 160,
+                "width": 600,
+                "height": 120
+              },
+              "text": {
+                "plain": "This layer splits open from the center."
+              }
+            }
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "id": "t-show-split",
+          "event": {
+            "type": "timelineStart"
+          },
+          "actions": [
+            {
+              "type": "showLayer",
+              "layerId": "l-split"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

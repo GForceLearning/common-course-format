@@ -19,7 +19,7 @@ The maintainers review every pull request. Approval of a schema change means it 
 
 ## Sign your commits (DCO)
 
-We use the [Developer Certificate of Origin](https://developercertificate.org/) instead of a contributor licence agreement. By signing off a commit you certify that you wrote it, or otherwise have the right to submit it, under this project's licences.
+We use the [Developer Certificate of Origin](https://developercertificate.org/) instead of a contributor license agreement. By signing off a commit you certify that you wrote it, or otherwise have the right to submit it, under this project's licenses.
 
 Add a sign-off line to every commit:
 
@@ -35,7 +35,7 @@ Signed-off-by: Your Name <you@example.com>
 
 A check on each pull request fails when a commit has no sign-off. To fix older commits, run `git rebase --signoff main` and force-push your branch.
 
-## Licences of contributions
+## Licenses of contributions
 
 - Changes to the schema, validator and examples are contributed under the [MIT License](LICENSE).
 - Changes to the documentation are contributed under [CC BY 4.0](LICENSE-docs.md).
@@ -51,4 +51,4 @@ npm test
 
 ## Course content
 
-Never contribute content from a real client or employer course. Examples must be synthetic or openly licensed, with the licence stated.
+Never contribute content from a real client or employer course. Examples must be synthetic or openly licensed, with the license stated.

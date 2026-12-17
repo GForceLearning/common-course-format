@@ -1,6 +1,6 @@
 {
-  "name": "@happyalien/ccf",
-  "version": "0.1.0",
+  "name": "@gforcelearning/ccf",
+  "version": "0.1.1",
   "private": true,
   "description": "Common Course Format (CCF): an open JSON format for e-learning courses. JSON Schema, examples and a validator.",
   "license": "MIT",
