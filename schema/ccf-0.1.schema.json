@@ -54,7 +54,7 @@
     "sections": {
       "type": "array",
       "items": { "$ref": "#/$defs/Section" },
-      "description": "Ordered groupings of slides (Storyline scenes, chapters, modules). Each slide belongs to at most one section."
+      "description": "Ordered groupings of slides (scenes, chapters, modules). Each slide belongs to at most one section."
     },
     "startSlideId": { "$ref": "#/$defs/Id" },
     "slides": {
@@ -73,7 +73,7 @@
     "actionGroups": {
       "type": "array",
       "items": { "$ref": "#/$defs/ActionGroup" },
-      "description": "Reusable named action lists (Captivate shared/advanced actions, Storyline published action groups) invoked by runActionGroup."
+      "description": "Reusable named action lists (shared or advanced actions, action groups) invoked by runActionGroup."
     },
     "textStyles": {
       "type": "array",
@@ -143,7 +143,7 @@
       "type": "object",
       "additionalProperties": false,
       "minProperties": 1,
-      "description": "Native identity of the construct this entity was normalized from (e.g. a Storyline g GUID or a Captivate record id and class).",
+      "description": "Native identity of the construct this entity was normalized from (e.g. a GUID, or a record id and class, as the source authoring tool stores it).",
       "properties": {
         "id": { "type": "string", "minLength": 1 },
         "kind": {
@@ -156,7 +156,7 @@
     },
     "VendorExtensions": {
       "type": "object",
-      "description": "Native data the core model does not represent, keyed by vendor (storyline, captivateClassic, captivateModern, rise, lectora, ...). Preserved verbatim; consumers that edit the core must treat it as possibly stale.",
+      "description": "Native data the core model does not represent, keyed by a namespace naming the source authoring tool (the same values as SourceInfo.format). Preserved verbatim; consumers that edit the core must treat it as possibly stale.",
       "propertyNames": { "pattern": "^[a-z][A-Za-z0-9]*$" },
       "additionalProperties": { "type": "object" }
     },
@@ -234,7 +234,7 @@
         },
         "manifestVersion": {
           "type": "string",
-          "description": "Version string recorded inside the source, verbatim (e.g. Captivate's literal '13.0..168')."
+          "description": "Version string recorded inside the source, verbatim, even when it is not a well-formed version number."
         },
         "importer": {
           "type": "object",
@@ -303,7 +303,7 @@
       "properties": {
         "layout": {
           "enum": ["fixed", "responsive", "flow"],
-          "description": "fixed: one authored canvas (Storyline, Captivate Classic, fixed modern Captivate). responsive: an authored canvas with breakpoint overrides. flow: no authored canvas; content reflows as stacked blocks (e.g. Rise)."
+          "description": "fixed: one authored canvas at a fixed size. responsive: an authored canvas with breakpoint overrides. flow: no authored canvas; content reflows as stacked blocks."
         },
         "width": {
           "type": "number",
@@ -401,7 +401,7 @@
             },
             "showNotes": {
               "type": "boolean",
-              "description": "true: the player shows a Notes tab holding the current slide's notes (Slide.notes), also on a slide that has none; false: never shown. Absent: not stated; the engine profile decides (player.sidebar.showNotes, false in the shipped profiles: no Notes tab)."
+              "description": "true: the player shows a Notes tab holding the current slide's notes (Slide.notes), also on a slide that has none; false: never shown. Absent: not stated (resolved through the engine profile)."
             }
           }
         },
@@ -517,7 +517,7 @@
         },
         "runCourseJavaScript": {
           "type": "boolean",
-          "description": "Whether Execute JavaScript trigger actions run in the published player. Absent: not stated (resolved through the engine profile, default true)."
+          "description": "Whether the course's own JavaScript actions run in the published player. Absent: not stated (resolved through the engine profile)."
         },
         "sourceRef": { "$ref": "#/$defs/SourceRef" },
         "vendorExtensions": { "$ref": "#/$defs/VendorExtensions" }
@@ -1319,7 +1319,7 @@
           "type": "object",
           "additionalProperties": false,
           "required": ["variableId"],
-          "description": "Live variable value (normalized from Storyline %Name%, Captivate $$Name$$, etc.).",
+          "description": "Live variable value (normalized from the source's own variable reference syntax).",
           "properties": { "variableId": { "$ref": "#/$defs/Id" }, "style": { "$ref": "#/$defs/RunStyle" } }
         }
       ]
@@ -1553,12 +1553,12 @@
         "headerBlocks": {
           "type": "array",
           "items": { "$ref": "#/$defs/ContentBlock" },
-          "description": "Content blocks drawn above the own blocks of every blocks-layout slide that uses this layout, such as a responsive Captivate master header. Fixed slides ignore them."
+          "description": "Content blocks drawn above the own blocks of every blocks-layout slide that uses this layout, such as a shared page header. Fixed slides ignore them."
         },
         "footerBlocks": {
           "type": "array",
           "items": { "$ref": "#/$defs/ContentBlock" },
-          "description": "Content blocks drawn below the own blocks of every blocks-layout slide that uses this layout, such as a responsive Captivate master footer. Fixed slides ignore them."
+          "description": "Content blocks drawn below the own blocks of every blocks-layout slide that uses this layout, such as a shared page footer. Fixed slides ignore them."
         }
       }
     },
@@ -1589,7 +1589,7 @@
         "kind": { "enum": ["content", "question", "results"] },
         "layout": {
           "enum": ["fixed", "blocks"],
-          "description": "fixed: absolutely positioned objects. blocks: vertically stacked content blocks (Rise-style)."
+          "description": "fixed: absolutely positioned objects. blocks: vertically stacked content blocks."
         },
         "layoutName": {
           "enum": ["title", "title-and-text", "two-columns", "picture-and-caption", "blank"],
@@ -1604,7 +1604,7 @@
           "minItems": 1,
           "uniqueItems": true,
           "items": { "enum": ["header", "footer"] },
-          "description": "Bands of the followed layout this blocks-layout slide does not draw, such as a responsive Captivate slide that names no master footer. Absent: the slide draws every band its layout has."
+          "description": "Bands of the followed layout this blocks-layout slide does not draw, such as a slide that leaves out its layout's footer. Absent: the slide draws every band its layout has."
         },
         "canvas": {
           "type": "object",
@@ -1664,7 +1664,7 @@
           "type": "object",
           "additionalProperties": false,
           "minProperties": 1,
-          "description": "Player bar controls this question slide shows when the learner enters it with its question already answered (for example a Storyline quiz slide revisited after its answer is marked, which shows Previous and Next instead of Submit). Absent flags follow playerControls, then player.controls.",
+          "description": "Player bar controls this question slide shows when the learner enters it with its question already answered (for example a quiz slide revisited after its answer is marked, which shows Previous and Next instead of Submit). Absent flags follow playerControls, then player.controls.",
           "properties": {
             "previous": { "type": "boolean" },
             "next": { "type": "boolean" },
@@ -1753,7 +1753,7 @@
       "properties": {
         "effect": {
           "enum": ["none", "fade", "push", "wipe", "cover", "uncover", "zoom", "morph", "other", "split", "randomBars", "circle", "diamond", "plus", "box", "newsflash", "dissolve", "checkerboard", "blinds", "clock"],
-          "description": "The transition effect. box is Storyline's In and Out (told apart by origin). other keeps an unmapped source effect in nativeEffect with an omission. Which options each effect takes is stated on each option field."
+          "description": "The transition effect. box is a rectangle that grows from the center or closes in from the edges (told apart by origin). other keeps a source effect the format does not name in nativeEffect, with an omission. Each option below names the effects it applies to."
         },
         "nativeEffect": { "type": "string" },
         "direction": {
@@ -1766,7 +1766,7 @@
         },
         "origin": {
           "enum": ["center", "edges"],
-          "description": "split, circle, diamond, plus and box only: the shape grows from the center or closes in from the edges (Storyline Out = center, In = edges). Absent: the engine profile decides."
+          "description": "split, circle, diamond, plus and box only: the shape grows from the center or closes in from the edges. Absent: the engine profile decides."
         },
         "rotation": {
           "enum": ["clockwise", "counterclockwise"],
@@ -1805,11 +1805,11 @@
         "id": { "$ref": "#/$defs/Id" },
         "name": {
           "type": "string",
-          "description": "Absent when the source stores no name (e.g. published Storyline output keeps only an opaque layer id)."
+          "description": "Absent when the source stores no name (e.g. published output that keeps only an opaque layer id)."
         },
         "kind": {
           "enum": ["layer", "feedback", "panel"],
-          "description": "panel: a show/hide container normalized from a source without native layers (e.g. a Captivate responsive container)."
+          "description": "panel: a show/hide container normalized from a source without native layers (e.g. a responsive container)."
         },
         "feedbackRole": {
           "enum": ["correct", "incorrect", "tryAgain", "incomplete", "timeout", "pass", "fail", "other"]
@@ -1825,12 +1825,12 @@
           "type": "array",
           "items": { "$ref": "#/$defs/Id" },
           "uniqueItems": true,
-          "description": "Objects of the slide's base layer hidden while this layer is shown (Storyline: Hide objects on base layer, published as hideobjectsondisplay). Absent: this layer hides no single base object. Each id names an object on the same slide's base layer."
+          "description": "Objects of the slide's base layer hidden while this layer is shown. Absent: this layer hides no single base object. Each id names an object on the same slide's base layer."
         },
         "durationSeconds": { "$ref": "#/$defs/Seconds" },
         "transition": {
           "$ref": "#/$defs/Transition",
-          "description": "How the layer enters when it is shown (Storyline layer transition). Absent: the layer appears at once."
+          "description": "How the layer enters when it is shown. Absent: the layer appears at once."
         },
         "background": { "$ref": "#/$defs/Background" },
         "objects": { "type": "array", "items": { "$ref": "#/$defs/SlideObject" } },
@@ -2655,7 +2655,7 @@
       "properties": {
         "completionRequired": {
           "type": "boolean",
-          "description": "Learner must open every item before continuing (Captivate 'forced navigation')."
+          "description": "Learner must open every item before continuing (forced navigation)."
         },
         "sourceRef": { "$ref": "#/$defs/SourceRef" },
         "vendorExtensions": { "$ref": "#/$defs/VendorExtensions" }
@@ -2800,7 +2800,7 @@
           }
         }
       },
-      "description": "Ordered steps the learner moves through one at a time (e.g. a Rise process block)."
+      "description": "Ordered steps the learner moves through one at a time (e.g. a process block)."
     },
     "WidgetHotspots": {
       "allOf": [{ "$ref": "#/$defs/WidgetCommon" }],
@@ -2929,7 +2929,7 @@
             "objects",
             "other"
           ],
-          "description": "continue: a gate the learner activates to reveal the following blocks. container: a nested group of blocks (e.g. a modern Captivate responsive container)."
+          "description": "continue: a gate the learner activates to reveal the following blocks. container: a nested group of blocks (e.g. a responsive container)."
         },
         "nativeKind": {
           "type": "string",
@@ -3636,7 +3636,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["type", "sectionId"],
-      "description": "Jump to the first slide of a section (e.g. a Storyline scene).",
+      "description": "Jump to the first slide of a section (e.g. a scene).",
       "properties": {
         "type": { "const": "goToSection" },
         "sectionId": { "$ref": "#/$defs/Id" },
@@ -4100,7 +4100,7 @@
       "type": "object",
       "required": ["type", "items", "categories"],
       "unevaluatedProperties": false,
-      "description": "Sort items into categories (e.g. a Rise sorting activity). Item/category parts are a proposal: no sample has been decoded yet.",
+      "description": "Sort items into categories (e.g. a sorting activity). Item/category parts are a proposal: no sample has been decoded yet.",
       "properties": {
         "type": { "const": "categorize" },
         "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/Choice" } },
@@ -4200,7 +4200,7 @@
               "properties": { "points": { "type": "number", "minimum": 0 } }
             }
           ],
-          "description": "Exactly one passing rule. Normalize each tool's own enum (Captivate Classic and modern encode percent/points with opposite numeric values)."
+          "description": "Exactly one passing rule. Normalize each source's own encoding (sources can encode percent and points with different, even opposite, numeric values)."
         },
         "maxPoints": {
           "type": "number",

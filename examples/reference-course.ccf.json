@@ -100,7 +100,7 @@
       "defaultValue": 1,
       "random": { "min": 1, "max": 6 }
     },
-    { "id": "v-slide-number", "name": "Project.SlideNumber", "type": "number", "kind": "system" },
+    { "id": "v-slide-number", "name": "SlideNumber", "type": "number", "kind": "system" },
     {
       "id": "v-quiz-score",
       "name": "Quiz1.ScorePercent",

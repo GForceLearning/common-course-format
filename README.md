@@ -10,7 +10,7 @@ CCF is maintained by GForce Learning Corp and is the file format [Xogogy](https:
 
 ## Why CCF
 
-Course content is locked inside authoring tools. A `.story`, `.cptx` or Rise course can only be opened properly by the tool that made it, and SCORM and xAPI packages describe how a course talks to an LMS, not what the course is.
+Course content is locked inside authoring tools. A course's project file can usually be opened properly only by the tool that made it, and SCORM and xAPI packages describe how a course talks to an LMS, not what the course is.
 
 CCF describes what the course is, in plain JSON:
 
@@ -27,7 +27,7 @@ my-course/
   assets/             images, audio, video and fonts, as ordinary files
 ```
 
-`course.ccf.json` refers to each file in `assets/` by path, from its `assets` list. A tool may keep other files beside these (Xogogy keeps a change history and a preview picture); they are not part of the format.
+`course.ccf.json` refers to each file in `assets/` by path, from its `assets` list. A tool may keep other files beside these, such as a change history or a preview picture; they are not part of the format.
 
 ## The fields of a course file
 
@@ -42,7 +42,7 @@ A course needs only `schemaVersion`, `id`, `title`, `source`, `canvas` and `slid
 | `language` | The main language, as a BCP 47 tag such as `en-US`. |
 | `locales` | Other languages the source carried, if any. The text in the file is in `language`. |
 | `textDirection` | Left-to-right or right-to-left, when the source stated it. |
-| `source` | Where the course came from (`native` for a course made in the app, or the authoring tool for an imported one) and what kind of file it was imported from. |
+| `source` | Where the course came from (`native` for a course made directly in a CCF tool, or the source authoring tool for an imported one) and what kind of file it was imported from. |
 | `metadata` | Descriptive details recorded by the source, such as package manifest values. |
 | `canvas` | The slide size and layout model (fixed, flow or responsive), plus breakpoints for responsive courses. |
 | `player` | Player settings: which controls show, menu style, colors and fonts, and whether the player around the slide runs right to left. |

@@ -14,6 +14,7 @@ Schema:
 - **Emphasis:** `effect` gains `teeter`, `wobble`, `shake`, `swing`, `tada`, `heartbeat`, `flash`, `glow`, `bob`, `growShrink`, `grow`, `shrink`, `tilt`, `tiltAndGrow`, `float`, `elastic` and `rotate`. New fields `repeatCount` (1 to 100), `loop`, `delaySeconds` and `easingCurve`. New rule: `repeatCount` and `loop: true` can't appear together.
 - **Motion paths:** new `easingCurve`.
 - **Easing curves:** `easingCurve` (`sine`, `quad`, `cubic`, `quart`, `quint`, `expo`, `circ`, `back`, `elastic`, `bounce`) shapes the curve; `easing` still says which end eases. It is ignored when `easing` is `linear`.
+- **Descriptions:** schema descriptions are reworded in neutral, tool-independent terms. They no longer name particular authoring tools, internal documents or player defaults. Only `description` text changed; no field, value or constraint did.
 - **Events:** new event type `animationCompleted`, with new fields `animation` (`entrance`, `exit`), `emphasisId` and `motionPathId`. New rule: `animationCompleted` needs `objectId` and exactly one of those three fields; other event types must not use them.
 
 Rules the schema can't express (described in AGENTS.md; checked by `xogogy validate`, not by the validator here):
@@ -26,6 +27,8 @@ Examples and documentation:
 - New example `examples/transitions-and-animations.ccf.json` and three new invalid examples for the new schema rules.
 - `examples/one-question-quiz.ccf.json`: the quiz's results slide is now a `results` slide for that quiz, as the cross-reference rules require.
 - Example ids and titles now use American spelling (for example `q-colour` is now `q-color` in `one-question-quiz.ccf.json`). Copies that refer to the old example ids need the new ones.
+- `examples/reference-course.ccf.json`: the system variable `Project.SlideNumber` is now `SlideNumber`.
+- README.md and AGENTS.md describe source tools in neutral terms.
 - AGENTS.md lists the new ids to check and the transition and animation shapes. American spelling throughout the prose.
 - The package is renamed `@gforcelearning/ccf` (it is not published to npm).
 
