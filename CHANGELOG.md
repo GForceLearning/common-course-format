@@ -25,6 +25,7 @@ Examples and documentation:
 
 - New example `examples/transitions-and-animations.ccf.json` and three new invalid examples for the new schema rules.
 - `examples/one-question-quiz.ccf.json`: the quiz's results slide is now a `results` slide for that quiz, as the cross-reference rules require.
+- Example ids and titles now use American spelling (for example `q-colour` is now `q-color` in `one-question-quiz.ccf.json`). Copies that refer to the old example ids need the new ones.
 - AGENTS.md lists the new ids to check and the transition and animation shapes. American spelling throughout the prose.
 - The package is renamed `@gforcelearning/ccf` (it is not published to npm).
 

@@ -29,7 +29,7 @@ for (const file of list('examples/invalid')) {
 }
 
 const agentDoc = readFileSync(join(root, 'AGENTS.md'), 'utf8');
-const agentExamples = [...agentDoc.matchAll(/```json\n([\s\S]*?)\n```/g)].map((m) => m[1]);
+const agentExamples = [...agentDoc.matchAll(/```json\r?\n([\s\S]*?)\r?\n```/g)].map((m) => m[1]);
 
 test('AGENTS.md has at least one JSON example', () => {
   assert.ok(agentExamples.length > 0);
