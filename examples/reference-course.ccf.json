@@ -103,7 +103,7 @@
     { "id": "v-slide-number", "name": "SlideNumber", "type": "number", "kind": "system" },
     {
       "id": "v-quiz-score",
-      "name": "Quiz1.ScorePercent",
+      "name": "QuizScorePercent",
       "type": "number",
       "kind": "quizProperty",
       "quizId": "quiz-final",
