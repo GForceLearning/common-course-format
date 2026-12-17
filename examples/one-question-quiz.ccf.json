@@ -15,7 +15,7 @@
       "title": "Question 1",
       "kind": "question",
       "layout": "fixed",
-      "questionId": "q-colour",
+      "questionId": "q-color",
       "objects": [
         {
           "id": "o-submit",
@@ -66,8 +66,9 @@
     {
       "id": "s-results",
       "title": "Results",
-      "kind": "content",
+      "kind": "results",
       "layout": "fixed",
+      "results": { "quizId": "quiz-main" },
       "objects": [
         {
           "id": "o-results-text",
@@ -81,9 +82,9 @@
   ],
   "questions": [
     {
-      "id": "q-colour",
+      "id": "q-color",
       "type": "multiple_choice",
-      "prompt": { "plain": "Which colour do you get by mixing blue and yellow?" },
+      "prompt": { "plain": "Which color do you get by mixing blue and yellow?" },
       "choices": [
         { "id": "c-green", "content": { "plain": "Green" } },
         { "id": "c-purple", "content": { "plain": "Purple" } },
@@ -102,8 +103,8 @@
   "quizzes": [
     {
       "id": "quiz-main",
-      "title": "Colour check",
-      "questionIds": ["q-colour"],
+      "title": "Color check",
+      "questionIds": ["q-color"],
       "passingScore": { "percent": 100 },
       "attempts": 2,
       "allowReview": true,

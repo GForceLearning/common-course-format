@@ -100,10 +100,10 @@
       "defaultValue": 1,
       "random": { "min": 1, "max": 6 }
     },
-    { "id": "v-slide-number", "name": "Project.SlideNumber", "type": "number", "kind": "system" },
+    { "id": "v-slide-number", "name": "SlideNumber", "type": "number", "kind": "system" },
     {
       "id": "v-quiz-score",
-      "name": "Quiz1.ScorePercent",
+      "name": "QuizScorePercent",
       "type": "number",
       "kind": "quizProperty",
       "quizId": "quiz-final",
@@ -1037,7 +1037,7 @@
     {
       "id": "q-fib",
       "type": "fill_in_blank",
-      "prompt": { "plain": "What colour is a clear daytime sky?" },
+      "prompt": { "plain": "What color is a clear daytime sky?" },
       "acceptedAnswers": [{ "text": "blue", "caseSensitive": false }, { "text": "light blue", "caseSensitive": false }],
       "trimWhitespace": true,
       "responseVariableId": "v-fib-answer",

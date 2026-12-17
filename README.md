@@ -10,7 +10,7 @@ CCF is maintained by GForce Learning Corp and is the file format [Xogogy](https:
 
 ## Why CCF
 
-Course content is locked inside authoring tools. A `.story`, `.cptx` or Rise course can only be opened properly by the tool that made it, and SCORM and xAPI packages describe how a course talks to an LMS, not what the course is.
+Course content is locked inside authoring tools. A course's project file can usually be opened properly only by the tool that made it, and SCORM and xAPI packages describe how a course talks to an LMS, not what the course is.
 
 CCF describes what the course is, in plain JSON:
 
@@ -27,7 +27,7 @@ my-course/
   assets/             images, audio, video and fonts, as ordinary files
 ```
 
-`course.ccf.json` refers to each file in `assets/` by path, from its `assets` list. A tool may keep other files beside these (Xogogy keeps a change history and a preview picture); they are not part of the format.
+`course.ccf.json` refers to each file in `assets/` by path, from its `assets` list. A tool may keep other files beside these, such as a change history or a preview picture; they are not part of the format.
 
 ## The fields of a course file
 
@@ -42,12 +42,12 @@ A course needs only `schemaVersion`, `id`, `title`, `source`, `canvas` and `slid
 | `language` | The main language, as a BCP 47 tag such as `en-US`. |
 | `locales` | Other languages the source carried, if any. The text in the file is in `language`. |
 | `textDirection` | Left-to-right or right-to-left, when the source stated it. |
-| `source` | Where the course came from (`native` for a course made in the app, or the authoring tool for an imported one) and what kind of file it was imported from. |
+| `source` | Where the course came from (`native` for a course made directly in a CCF tool, or the source authoring tool for an imported one) and what kind of file it was imported from. |
 | `metadata` | Descriptive details recorded by the source, such as package manifest values. |
 | `canvas` | The slide size and layout model (fixed, flow or responsive), plus breakpoints for responsive courses. |
-| `player` | Player settings: which controls show, menu style, colours and fonts. |
+| `player` | Player settings: which controls show, menu style, colors and fonts, and whether the player around the slide runs right to left. |
 | `interfaceSettings` | Permissions for outside interactions (sandboxed frames). Absent means not set. |
-| `theme` | Colours and fonts shared across the course. |
+| `theme` | Colors and fonts shared across the course. |
 | `master` | The slide master: shared background and shared objects. |
 | `layouts` | Named slide layouts with placeholders. |
 | `tracking` | What the course reports to a learning system (completion, score) as recorded by the source. Recording it says nothing about how any learning system behaves. |
@@ -82,6 +82,7 @@ A course needs only `schemaVersion`, `id`, `title`, `source`, `canvas` and `slid
 | [`first-course.ccf.json`](examples/first-course.ccf.json) | Two slides and a navigation trigger. Start here. |
 | [`one-question-quiz.ccf.json`](examples/one-question-quiz.ccf.json) | A multiple-choice question with feedback layers, a quiz and a results slide. |
 | [`reference-course.ccf.json`](examples/reference-course.ccf.json) | Every question type and the main object, layer, block, trigger, tracking and omission constructs. Use it to test a reader. |
+| [`transitions-and-animations.ccf.json`](examples/transitions-and-animations.ccf.json) | Slide and layer transitions, entrance, exit and emphasis animations, a motion path, triggers that wait for an animation to finish, a conditional trigger and theme color tints. |
 | [`invalid/`](examples/invalid) | Files that must fail validation. |
 
 All examples are hand-written and synthetic. None was imported from a real course.
@@ -109,7 +110,7 @@ The validator checks shape only. Some rules a schema cannot express, such as "ev
 
 ## Versioning
 
-- `schemaVersion` in each document is the version it was written against (`0.1.0` today).
+- `schemaVersion` in each document is the version it was written against. The current version is `0.1.1`; files that say `0.1.0` stay valid, and both are checked against `ccf-0.1.schema.json`.
 - The schema file name carries its major.minor version: `ccf-0.1.schema.json`. A new version gets a new file; old ones stay.
 - During 0.x, additive changes (new optional fields) are released as patch versions. A change that makes existing files invalid raises the minor version and is announced.
 
@@ -121,10 +122,10 @@ The validator checks shape only. Some rules a schema cannot express, such as "ev
 
 Proposals, questions and bug reports are welcome as [issues](../../issues) and discussions. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request: every commit needs a `Signed-off-by` line, and changes to the schema are approved by the maintainers.
 
-## Licence
+## License
 
 - **The schema, validator and examples** are under the [MIT License](LICENSE).
 - **This guide and the other documentation** are under [Creative Commons Attribution 4.0](LICENSE-docs.md).
-- **Your course content is yours.** These licences cover the format, not anything you write in it.
+- **Your course content is yours.** These licenses cover the format, not anything you write in it.
 
 "Common Course Format" and "CCF" name the format published here. If you change the schema, please give your version a different name so files and tools stay unambiguous.
